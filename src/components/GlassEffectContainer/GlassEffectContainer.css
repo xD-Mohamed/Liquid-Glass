@@ -1,0 +1,89 @@
+.lg-effect-container {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--lg-fg);
+}
+
+.lg-effect-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Keep the measured wrapper stationary while the actual native controls
+   and their labels move with their pane, including a shared union. */
+.lg-effect-face {
+  display: inherit;
+  flex-flow: inherit;
+  gap: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lg-effect-item[data-lg-item-tone="light"] { color: #111321; }
+.lg-effect-item[data-lg-item-tone="dark"] { color: white; }
+.lg-effect-item[data-lg-item-tone="opaque"] { color: CanvasText; }
+
+@media (forced-colors: active), (prefers-contrast: more) {
+  .lg-effect-container .lg-effect-item { color: CanvasText; }
+}
+
+.lg-effect-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.lg-effect-pane,
+.lg-effect-contour {
+  position: absolute;
+}
+
+.lg-effect-contour {
+  inset: 0;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lg-effect-pane, .lg-effect-face {
+    transition: scale 380ms cubic-bezier(.22, 1.45, .32, 1), translate 380ms cubic-bezier(.22,1.45,.32,1);
+  }
+  .lg-effect-pane[data-lg-flexing], .lg-effect-face[data-lg-flexing] {
+    scale: var(--lg-elongate-x, 1.08) var(--lg-elongate-y, 1.08);
+    translate: var(--lg-pull-x, 0) var(--lg-pull-y, 0);
+    transition-duration: 140ms;
+  }
+}
+
+/* Clip the two painted layers themselves. Clipping their ancestor would
+   isolate the backdrop filter and remove real refraction. */
+.lg-effect-pane > .lg-effect[data-lg-neck] {
+  box-shadow: none;
+  border-radius: 0 !important;
+}
+
+.lg-effect-pane > .lg-effect[data-lg-neck]::before,
+.lg-effect-pane > .lg-effect[data-lg-neck]::after {
+  --lg-rim: linear-gradient(transparent, transparent);
+  clip-path: var(--lg-neck);
+}
+
+.lg-effect-pane > .lg-effect[data-lg-neck][data-lg-opaque] {
+  clip-path: var(--lg-neck);
+}
+
+@media (forced-colors: active) {
+  .lg-effect-pane > .lg-effect[data-lg-neck] {
+    clip-path: var(--lg-neck);
+  }
+  .lg-effect-contour path[stroke] {
+    stroke: CanvasText;
+    stroke-width: 2;
+  }
+}

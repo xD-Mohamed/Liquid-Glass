@@ -1,0 +1,565 @@
+/* Liquid Glass kit base styles — mirrors GLASS_CSS, scoped .glass-native, and mobile WebKit canvas safety. */
+
+[data-glass-tempo=quick] {
+  --glass-swap-time: .25s;
+  --glass-swap-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --glass-letter-time: .25s;
+  --glass-letter-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-glass-tempo=default] {
+  --glass-swap-time: .38s;
+  --glass-swap-ease: cubic-bezier(.2, .8, .2, 1);
+  --glass-letter-time: .4s;
+  --glass-letter-ease: ease-out;
+}
+
+/* Scoped Tailwind-preflight equivalent for src/kit/ components (inline & portaled).
+   Lives in @layer base so all @layer utilities classes always win, while leaving
+   v4.5.1 .lg-* and Glisse .gl-* completely untouched. */
+@layer base {
+  :where(
+    [data-glass-host],
+    [data-glass-control],
+    [data-glass-carousel],
+    [data-glass-accordion],
+    [data-glass-anchor],
+    [data-glass-popup],
+    [data-glass-toast],
+    [data-glass-date-reel],
+    .glass-swipe-list,
+    .glass-thinking-orbs,
+    [data-slot="field"],
+    [data-slot="command"],
+    [data-slot="toast-list"],
+    [data-slot="toast-region"],
+    [data-slot="toast-viewport"],
+    [data-slot="dialog-portal"],
+    [data-slot="alert-dialog-portal"],
+    [data-slot="popover-positioner"],
+    [data-slot="menu-positioner"],
+    [data-slot="select-positioner"]
+  ),
+  :where(
+    [data-glass-host],
+    [data-glass-control],
+    [data-glass-carousel],
+    [data-glass-accordion],
+    [data-glass-anchor],
+    [data-glass-popup],
+    [data-glass-toast],
+    [data-glass-date-reel],
+    .glass-swipe-list,
+    .glass-thinking-orbs,
+    [data-slot="field"],
+    [data-slot="command"],
+    [data-slot="toast-list"],
+    [data-slot="toast-region"],
+    [data-slot="toast-viewport"],
+    [data-slot="dialog-portal"],
+    [data-slot="alert-dialog-portal"],
+    [data-slot="popover-positioner"],
+    [data-slot="menu-positioner"],
+    [data-slot="select-positioner"]
+  ) :where(*, ::before, ::after) {
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(
+    [data-glass-host],
+    [data-glass-control],
+    [data-glass-carousel],
+    [data-glass-accordion],
+    [data-glass-anchor],
+    [data-glass-popup],
+    [data-glass-toast],
+    [data-glass-date-reel],
+    .glass-swipe-list,
+    .glass-thinking-orbs,
+    [data-slot="field"],
+    [data-slot="command"],
+    [data-slot="toast-list"],
+    [data-slot="toast-region"],
+    [data-slot="toast-viewport"],
+    [data-slot="dialog-portal"],
+    [data-slot="alert-dialog-portal"],
+    [data-slot="popover-positioner"],
+    [data-slot="menu-positioner"],
+    [data-slot="select-positioner"]
+  ):is(button, input, select, optgroup, textarea),
+  :where(
+    [data-glass-host],
+    [data-glass-control],
+    [data-glass-carousel],
+    [data-glass-accordion],
+    [data-glass-anchor],
+    [data-glass-popup],
+    [data-glass-toast],
+    [data-glass-date-reel],
+    .glass-swipe-list,
+    .glass-thinking-orbs,
+    [data-slot="field"],
+    [data-slot="command"],
+    [data-slot="toast-list"],
+    [data-slot="toast-region"],
+    [data-slot="toast-viewport"],
+    [data-slot="dialog-portal"],
+    [data-slot="alert-dialog-portal"],
+    [data-slot="popover-positioner"],
+    [data-slot="menu-positioner"],
+    [data-slot="select-positioner"]
+  ) :where(button, input, select, optgroup, textarea) {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+    opacity: 1;
+  }
+
+  :where(
+    [data-glass-host],
+    [data-glass-control],
+    [data-glass-carousel],
+    [data-glass-accordion],
+    [data-glass-anchor],
+    [data-glass-popup],
+    [data-glass-toast],
+    [data-glass-date-reel],
+    .glass-swipe-list,
+    .glass-thinking-orbs,
+    [data-slot="field"],
+    [data-slot="command"],
+    [data-slot="toast-list"],
+    [data-slot="toast-region"],
+    [data-slot="toast-viewport"],
+    [data-slot="dialog-portal"],
+    [data-slot="alert-dialog-portal"],
+    [data-slot="popover-positioner"],
+    [data-slot="menu-positioner"],
+    [data-slot="select-positioner"]
+  ) :where(svg) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(
+    [data-glass-host],
+    [data-glass-control],
+    [data-glass-carousel],
+    [data-glass-accordion],
+    [data-glass-anchor],
+    [data-glass-popup],
+    [data-glass-toast],
+    [data-glass-date-reel],
+    .glass-swipe-list,
+    .glass-thinking-orbs,
+    [data-slot="field"],
+    [data-slot="command"],
+    [data-slot="toast-list"],
+    [data-slot="toast-region"],
+    [data-slot="toast-viewport"],
+    [data-slot="dialog-portal"],
+    [data-slot="alert-dialog-portal"],
+    [data-slot="popover-positioner"],
+    [data-slot="menu-positioner"],
+    [data-slot="select-positioner"]
+  ) :where(ol, ul, menu) {
+    list-style: none;
+  }
+
+  .glass-native {
+    font: inherit;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    border: 0 solid;
+    background: transparent;
+  }
+
+  /* Prevent unmeasured GlassLayer canvases from widening mobile WebKit scroll area. */
+  [data-glass-host] > canvas[aria-hidden]:not(.glass-thinking-particles) {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  canvas.glass-thinking-particles {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Hide native OS scrollbars across all kit containers (scroll still works via wheel/trackpad/touch/keys). */
+  :where(
+    [data-glass-host],
+    [data-glass-popup],
+    [data-glass-list],
+    .glass-swipe-list,
+    .glass-tab-bar
+  ),
+  :where(
+    [data-glass-host],
+    [data-glass-popup],
+    [data-glass-list],
+    .glass-swipe-list,
+    .glass-tab-bar
+  ) :where(*) {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  :where(
+    [data-glass-host],
+    [data-glass-popup],
+    [data-glass-list],
+    .glass-swipe-list,
+    .glass-tab-bar
+  )::-webkit-scrollbar,
+  :where(
+    [data-glass-host],
+    [data-glass-popup],
+    [data-glass-list],
+    .glass-swipe-list,
+    .glass-tab-bar
+  ) :where(*)::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Zero browser focus/selection outlines around kit controls. */
+  :where([data-glass-host], [data-glass-control], [data-glass-popup], .glass-swipe-list, .glass-tab-bar) :where(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [tabindex],
+    [role='tab'],
+    [role='radio'],
+    [role='option'],
+    [role='menuitem'],
+    [role='switch'],
+    [role='checkbox'],
+    [role='slider']
+  ):is(:focus, :focus-visible),
+  :where([data-glass-host], [data-glass-control], [data-glass-popup], .glass-swipe-list, .glass-tab-bar):is(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [tabindex],
+    [role='tab'],
+    [role='radio'],
+    [role='option'],
+    [role='menuitem'],
+    [role='switch'],
+    [role='checkbox'],
+    [role='slider']
+  ):is(:focus, :focus-visible) {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Layered, so a utility class on the host (absolute, fixed) still wins over relative. */
+@layer components {
+  :where([data-glass-host]) {
+    position: relative;
+    isolation: isolate;
+  }
+}
+
+/* Unlayered on purpose: once the glass draws, it must beat the host's own fill utilities. */
+/* No grey flash on a tap: the glass answers the press itself. */
+[data-glass-host],
+[data-glass-anchor] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Rounded keyboard-only focus ring on GlassInput host (never on mouse/touch click or inner input). */
+[data-glass-input]:has(input:focus-visible) {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--glass-accent, #007aff) 65%, transparent) !important;
+}
+
+@keyframes glass-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+[data-glass-marquee] {
+  animation: glass-marquee var(--glass-marquee-duration, 5s) linear infinite;
+}
+
+/* Swapped labels and icons rise from a soft blur; a check draws itself in. */
+@keyframes glass-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(4px);
+  }
+}
+
+[data-glass-in] {
+  animation: glass-in var(--glass-swap-time, .38s) var(--glass-swap-ease, cubic-bezier(.2, .8, .2, 1)) both;
+}
+
+/* What a button says changes letter by letter, each letter out of a blur and the dark (GlassSwap). */
+@keyframes glass-letter {
+  from {
+    opacity: 0;
+    filter: blur(10px) brightness(0);
+  }
+}
+
+[data-glass-letter] {
+  animation: glass-letter var(--glass-letter-time, .4s) var(--glass-letter-ease, ease-out) both;
+  animation-delay: calc(var(--glass-c, 0) * .01s);
+}
+
+@keyframes glass-draw {
+  from {
+    stroke-dashoffset: 25;
+  }
+}
+
+[data-glass-draw] {
+  stroke-dasharray: 25;
+  animation: glass-draw .42s cubic-bezier(.65, 0, .35, 1) .12s both;
+}
+
+@keyframes glass-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+[data-glass-spin] {
+  animation: glass-spin .8s linear infinite;
+}
+
+[data-glass-ready] [data-glass-fallback] {
+  visibility: hidden;
+}
+
+/* A hidden fallback stops moving too. */
+[data-glass-ready] [data-glass-fallback] [data-glass-marquee] {
+  animation: none;
+}
+
+/* Reduced motion keeps what is not movement: a swap fades, a spinner breathes instead of turning. */
+@keyframes glass-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes glass-breathe {
+  50% {
+    opacity: .35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-marquee],
+  [data-glass-draw] {
+    animation: none;
+  }
+  [data-glass-in],
+  [data-glass-letter] {
+    animation: glass-fade .15s ease-out both;
+  }
+  [data-glass-spin] {
+    animation: glass-breathe 1.6s ease-in-out infinite;
+  }
+}
+
+/* Duplicate native search cancel button hidden inside kit inputs/commands. */
+:where([data-glass-host], [data-slot="field"], [data-slot="command"]) input[type="search"]::-webkit-search-cancel-button,
+:where([data-glass-host], [data-slot="field"], [data-slot="command"]) input[type="search"]::-webkit-search-decoration,
+:where([data-glass-host], [data-slot="field"], [data-slot="command"]) input[type="search"]::-webkit-search-results-button,
+:where([data-glass-host], [data-slot="field"], [data-slot="command"]) input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Consolidated from glass-counter.tsx (strict CSP style-src 'self'). */
+.t-reel {
+  --reel-cell: 1.2em;
+  display: inline-flex;
+  align-items: center;
+  height: var(--reel-cell);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.t-reel-col {
+  position: relative;
+  display: inline-block;
+  height: var(--reel-cell);
+  line-height: var(--reel-cell);
+}
+.t-reel-sizer {
+  visibility: hidden;
+}
+.t-reel-digit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, filter, opacity;
+}
+.t-reel-sep {
+  display: inline-block;
+  height: var(--reel-cell);
+  line-height: var(--reel-cell);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-reel-digit {
+    filter: none !important;
+  }
+}
+
+/* Consolidated from glass-carousel.tsx (strict CSP style-src 'self'). */
+[data-glass-carousel-face] { transform-origin: 50% 50%; will-change: scale, opacity; }
+[data-glass-carousel-item]:not([data-active]) > [data-glass-carousel-face] { scale: 0.9; opacity: 0.5; }
+[data-glass-carousel-item] img { -webkit-user-drag: none; }
+[data-glass-carousel-bent] > [data-glass-carousel-window] {
+  --b: var(--glass-carousel-bend);
+  --m: var(--glass-carousel-meet);
+  -webkit-mask-image: linear-gradient(to right, transparent var(--b), black var(--m), black calc(100% - var(--m)), transparent calc(100% - var(--b)));
+  mask-image: linear-gradient(to right, transparent var(--b), black var(--m), black calc(100% - var(--m)), transparent calc(100% - var(--b)));
+}
+[data-glass-carousel-glass] { visibility: hidden; }
+[data-glass-carousel-bent] > [data-glass-carousel-glass] { visibility: visible; }
+[data-glass-carousel-dot] > span { width: 8px; transition: width 400ms cubic-bezier(0.645, 0.045, 0.355, 1), background-color 150ms ease; }
+[data-glass-carousel-dot][data-selected] > span { width: 24px; }
+[data-glass-carousel-tight] [data-glass-carousel-dot] > span { width: 6px; }
+[data-glass-carousel-tight] [data-glass-carousel-dot][data-selected] > span { width: 18px; }
+[data-glass-carousel-fill] { transform: scaleX(0); transform-origin: 0 50%; }
+[dir=rtl] [data-glass-carousel-fill] { transform-origin: 100% 50%; }
+[data-glass-carousel-dot][data-selected] [data-glass-carousel-fill] { transform: scaleX(1); }
+@keyframes glass-carousel-fill { from { transform: scaleX(0); } }
+[data-glass-carousel][data-playing] [data-glass-carousel-dot][data-selected] [data-glass-carousel-fill] { animation: glass-carousel-fill var(--carousel-interval, 5000ms) linear both; }
+[data-glass-carousel][data-paused] [data-glass-carousel-fill] { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-carousel-fill] { animation: none !important; }
+  [data-glass-carousel-dot] > span { transition: background-color 150ms ease; }
+}
+[data-glass-carousel-bent] > [data-glass-carousel-window][data-orientation=vertical] {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--b), black var(--m), black calc(100% - var(--m)), transparent calc(100% - var(--b)));
+  mask-image: linear-gradient(to bottom, transparent var(--b), black var(--m), black calc(100% - var(--m)), transparent calc(100% - var(--b)));
+}
+[data-glass-carousel][data-orientation=vertical] [data-glass-carousel-dot] > span { width: 8px; height: 8px; transition-property: height, background-color; }
+[data-glass-carousel][data-orientation=vertical] [data-glass-carousel-dot][data-selected] > span { width: 8px; height: 24px; }
+@container (max-height: 420px) or (max-width: 340px) {
+  [data-glass-carousel][data-orientation=vertical] [data-glass-carousel-dot] > span { width: 6px; height: 6px; }
+  [data-glass-carousel][data-orientation=vertical] [data-glass-carousel-dot][data-selected] > span { width: 6px; height: 18px; }
+}
+[data-glass-carousel][data-orientation=vertical] [data-glass-carousel-fill] { transform: scaleY(0); transform-origin: 50% 0; }
+[data-glass-carousel][data-orientation=vertical] [data-glass-carousel-dot][data-selected] [data-glass-carousel-fill] { transform: scaleY(1); }
+@keyframes glass-carousel-fill-down { from { transform: scaleY(0); } }
+[data-glass-carousel][data-orientation=vertical][data-playing] [data-glass-carousel-dot][data-selected] [data-glass-carousel-fill] { animation-name: glass-carousel-fill-down; }
+[data-glass-carousel-arriving] { opacity: 0; }
+[data-glass-carousel-buds=dots] [data-glass-carousel-play],
+[data-glass-carousel-buds=steps] [data-glass-carousel-step] { opacity: 0; }
+[data-glass-carousel]:not([data-playing]) [data-glass-carousel-bud-pause],
+[data-glass-carousel][data-playing] [data-glass-carousel-bud-play] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-carousel][data-orientation=vertical] [data-glass-carousel-dot] > span { transition-property: background-color; }
+}
+
+/* Consolidated from glass-popup.tsx (strict CSP style-src 'self' + unlayered UA [popover] background kill). */
+@property --glass-ride-x { syntax: '*'; inherits: false; }
+@property --glass-ride-y { syntax: '*'; inherits: false; }
+@property --glass-zoom { syntax: '*'; inherits: false; }
+@property --glass-clip { syntax: '*'; inherits: false; }
+@property --glass-soft { syntax: '*'; inherits: false; }
+@property --glass-list-lit { syntax: '*'; inherits: false; }
+[data-glass-popup] { isolation: isolate; overflow: visible !important; background: transparent; }
+[data-glass-popup]:not([data-glass-off]) {
+  isolation: isolate;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+[data-glass-popup][data-glass-off] {
+  background: rgb(255 255 255 / .86);
+  border: 1px solid rgb(0 0 0 / .1);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+:is(.dark, [data-theme=dark]) [data-glass-popup][data-glass-off] {
+  background: rgb(23 23 23 / .86);
+  border-color: rgb(255 255 255 / .14);
+}
+[data-glass-popup]:not([data-glass-off]) :is([role=listbox], [role=menu], [data-glass-list]) { opacity: var(--glass-out, 0); }
+[data-glass-popup]:not([data-glass-off]) :is([role=option], [role=menuitem], [data-glass-item]) {
+  --glass-in: clamp(0, calc((var(--glass-items, 0) - min(var(--glass-i, 0), 7) * var(--glass-gap)) / var(--glass-fade)), 1);
+  opacity: calc(var(--glass-base, 1) * var(--glass-in));
+  translate: 0 calc((1 - var(--glass-in)) * 6px);
+}
+[data-glass-popup] :is([role=option], [role=menuitem], [data-glass-item])[data-disabled] { --glass-base: .4; }
+[data-glass-popup][data-glass-arriving] :is([role=listbox], [role=menu], [data-glass-list]) { overflow: hidden; }
+[data-glass-popup][data-glass-off] :is([role=listbox], [role=menu], [data-glass-list]) { transition: opacity .16s ease; }
+[data-glass-popup][data-glass-off]:is([data-starting-style], [data-ending-style]) :is([role=listbox], [role=menu], [data-glass-list]) { opacity: 0; }
+[data-glass-anchor] > :not(canvas) { translate: 0 var(--glass-sway-y, 0px); scale: var(--glass-sway-sx, 1) var(--glass-sway-sy, 1); filter: var(--glass-lit, none); }
+[data-glass-popup]:not([data-glass-off]) :is([role=listbox], [role=menu], [data-glass-list]) {
+  translate: var(--glass-ride-x, 0px) var(--glass-ride-y, 0px);
+  scale: var(--glass-zoom, 1);
+  clip-path: var(--glass-clip, none);
+  filter: var(--glass-list-lit,) var(--glass-soft,);
+}
+[data-glass-anchor][data-glass-morphing] > :not(canvas) { filter: var(--glass-lit,) blur(var(--glass-label-blur, 0px)) opacity(var(--glass-label, 1)); }
+[data-glass-hold] { position: absolute; width: 0; height: 0; opacity: 1; pointer-events: none; }
+[data-glass-card-shadow] {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 20px 48px oklch(0 0 0 / .105), 0 3px 10px oklch(0 0 0 / .045);
+}
+[data-glass-popup][data-glass-tone=dark] > [data-glass-card-shadow] { box-shadow: 0 22px 55px oklch(0 0 0 / .34); }
+[data-glass-popup][data-glass-off] > [data-glass-card-shadow] { opacity: 1 !important; }
+[data-glass-anchor][data-glass-label=in] :is([data-glass-char], svg) {
+  animation: glass-char var(--glass-letter-time, 0.4s) var(--glass-letter-ease, ease-out) both;
+  animation-delay: calc(var(--glass-at, 0s) + var(--glass-c, 0) * 0.01s);
+}
+[data-glass-anchor][data-glass-morphing] :is([data-glass-char], svg) { opacity: 0; }
+@keyframes glass-char { from { opacity: 0; filter: blur(10px) brightness(0); } to { opacity: 1; filter: blur(0) brightness(1); } }
+@keyframes glass-char-fade { from { opacity: 0; } }
+@keyframes glass-hold { to { opacity: 0; } }
+[data-glass-popup]:not([data-glass-off])[data-ending-style] > [data-glass-hold] { animation: glass-hold 60s linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-anchor]:not([data-glass-label=in]) :is([data-glass-char], svg) { opacity: 1 !important; animation: none !important; }
+  [data-glass-anchor][data-glass-label=in] :is([data-glass-char], svg) { animation: glass-char-fade .15s ease-out both !important; }
+  [data-glass-popup]:not([data-glass-off])[data-ending-style] > [data-glass-hold] { animation: none; }
+}
+
+/* Consolidated from glass-search.tsx (strict CSP style-src 'self'). */
+@keyframes glass-search-in { from { opacity: 0; scale: var(--glass-search-from, 1.1); filter: blur(4px); } }
+[data-glass-arrive] { animation: glass-search-in var(--glass-search-ms, 149ms) cubic-bezier(.2, .9, .3, 1.12); }
+@keyframes glass-search-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-arrive] { animation: glass-search-fade .15s ease-out; }
+}

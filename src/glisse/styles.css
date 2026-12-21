@@ -1,0 +1,4210 @@
+:where(:root, [data-theme="light"], .light) {
+  --gl-foreground: rgb(0 0 0 / 0.88);
+  --gl-muted: rgb(60 60 67 / 0.6);
+  --gl-glass: rgb(255 255 255 / 0.82);
+  --gl-sidebar-glass: rgb(255 255 255 / 0.82);
+  --gl-glass-active: rgb(236 236 240 / 0.85);
+  --gl-glass-clear: rgb(255 255 255 / 0.14);
+  --gl-glass-clear-active: rgb(255 255 255 / 0.28);
+  --gl-edge: rgb(0 0 0 / 0.08);
+  --gl-drop: rgb(0 0 0 / 0.06);
+  --gl-selection: rgb(0 0 0 / 0.1);
+  --gl-tab-selection: var(--gl-selection);
+  --gl-tab-well: transparent;
+  --gl-tab-vivid: #000 8%;
+  --gl-lens: rgb(0 0 0 / 0.03);
+  --gl-lens-drop: rgb(0 0 0 / 0.11);
+  --gl-segment-track: rgb(118 118 128 / 0.12);
+  --gl-segment-thumb: rgb(255 255 255);
+  --gl-segment-label: rgb(0 0 0);
+  --gl-segment-lens: rgb(0 0 0 / 0.03);
+  --gl-surface: rgb(250 250 252 / 0.86);
+  --gl-surface-edge: rgb(0 0 0 / 0.08);
+  --gl-shadow: rgb(25 25 35 / 0.12);
+  --gl-highlight: rgb(60 60 67 / 0.09);
+  --gl-hover: rgb(0 0 0 / 0.05);
+  --gl-separator: rgb(60 60 67 / 0.15);
+  --gl-destructive: #ff383c;
+  --gl-track: rgb(59 59 66 / 0.3);
+  --gl-rail: rgb(0 0 0 / 0.1);
+  --gl-within: rgb(0 0 0 / 0.06);
+  --gl-within-active: rgb(0 0 0 / 0.11);
+  --gl-dialog-action: rgb(0 0 0 / 0.1);
+  --gl-dialog-action-active: rgb(0 0 0 / 0.17);
+  --gl-on: #34c759;
+  --gl-fill: #0088ff;
+  --gl-ring: rgb(0 0 0 / 0.4);
+  --gl-lens-shine: -1.5;
+  --gl-rim-shine: 0.3;
+  --gl-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* A field is macOS's glass, fitted to it over 32 colours: its own tint,
+   saturation and gain, a rim lit along its top and bottom, a faint hairline
+   outside it and a faint shade under its top lip. Its
+   placeholder and icon take their colour from the glass, as macOS's do:
+   darker than it by half in light, lighter by half in dark. On drawn glass
+   they're mixed into it; on glass that frosts the page they're laid over it. */
+:where(:root, [data-theme="light"], .light) {
+  --gl-field-glass: rgb(252 252 252 / 0.5);
+  --gl-field-glass-active: rgb(236 236 240 / 0.8);
+  --gl-field-saturate: 1.95;
+  --gl-field-gain: 1;
+  --gl-field-shine: 0.5;
+  --gl-field-outline: rgb(0 0 0 / 0.06);
+  --gl-field-shade: rgb(0 0 0 / 0.07);
+  --gl-field-inner: rgb(0 0 0 / 0.018);
+  --gl-placeholder: rgb(0 0 0 / 0.5);
+  --gl-input-clear: rgb(0 0 0 / 0.5);
+  --gl-vibrant: rgb(128 128 128);
+  --gl-vibrant-blend: difference;
+  --gl-vibrant-icon: 0.75;
+}
+
+@supports (mix-blend-mode: plus-darker) {
+  :where(:root, [data-theme="light"], .light) {
+    --gl-vibrant-blend: plus-darker;
+  }
+}
+
+:where([data-theme="dark"], .dark) {
+  --gl-foreground: rgb(255 255 255);
+  --gl-field-glass: rgb(110 110 110 / 0.35);
+  --gl-field-glass-active: rgb(150 150 150 / 0.4);
+  --gl-field-saturate: 1.7;
+  --gl-field-gain: 1.1;
+  --gl-field-shine: 0.27;
+  --gl-field-outline: rgb(0 0 0 / 0.2);
+  --gl-field-shade: rgb(0 0 0 / 0.2);
+  --gl-field-inner: transparent;
+  --gl-placeholder: rgb(255 255 255 / 0.66);
+  --gl-input-clear: rgb(255 255 255 / 0.55);
+  --gl-vibrant: rgb(124 124 124);
+  --gl-vibrant-blend: plus-lighter;
+  --gl-vibrant-icon: 0.65;
+  --gl-muted: rgb(235 235 245 / 0.6);
+  --gl-glass: rgb(40 40 40 / 0.62);
+  --gl-sidebar-glass: rgb(40 40 40 / 0.62);
+  --gl-glass-active: rgb(70 70 70 / 0.62);
+  --gl-glass-clear: rgb(255 255 255 / 0.12);
+  --gl-glass-clear-active: rgb(255 255 255 / 0.24);
+  --gl-edge: rgb(255 255 255 / 0.08);
+  --gl-drop: transparent;
+  --gl-selection: rgb(255 255 255 / 0.145);
+  --gl-tab-selection: transparent;
+  --gl-tab-well: rgb(0 0 0 / 0.25);
+  --gl-tab-vivid: #fff 18%;
+  --gl-lens: rgb(255 255 255 / 0.055);
+  --gl-lens-drop: transparent;
+  --gl-segment-track: transparent;
+  --gl-segment-thumb: rgb(235 235 245 / 0.3);
+  --gl-segment-label: rgb(255 255 255);
+  --gl-segment-lens: transparent;
+  --gl-surface: rgb(28 28 31 / 0.86);
+  --gl-surface-edge: rgb(255 255 255 / 0.13);
+  --gl-shadow: rgb(0 0 0 / 0.38);
+  --gl-highlight: rgb(235 235 245 / 0.13);
+  --gl-hover: rgb(255 255 255 / 0.1);
+  --gl-separator: rgb(235 235 245 / 0.16);
+  --gl-destructive: #ff4245;
+  --gl-track: rgb(235 235 245 / 0.3);
+  --gl-rail: rgb(255 255 255 / 0.1);
+  --gl-within: rgb(255 255 255 / 0.09);
+  --gl-within-active: rgb(255 255 255 / 0.17);
+  --gl-dialog-action: rgb(255 255 255 / 0.15);
+  --gl-dialog-action-active: rgb(255 255 255 / 0.24);
+  --gl-on: #30d158;
+  --gl-fill: #0091ff;
+  --gl-ring: rgb(255 255 255 / 0.5);
+  --gl-lens-shine: 1;
+  --gl-rim-shine: 0.13;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"]):not(.light)) {
+    --gl-foreground: rgb(255 255 255);
+    --gl-field-glass: rgb(110 110 110 / 0.35);
+    --gl-field-glass-active: rgb(150 150 150 / 0.4);
+    --gl-field-saturate: 1.7;
+    --gl-field-gain: 1.1;
+    --gl-field-shine: 0.27;
+    --gl-field-outline: rgb(0 0 0 / 0.2);
+    --gl-field-shade: rgb(0 0 0 / 0.2);
+    --gl-field-inner: transparent;
+    --gl-placeholder: rgb(255 255 255 / 0.66);
+    --gl-input-clear: rgb(255 255 255 / 0.55);
+    --gl-vibrant: rgb(124 124 124);
+    --gl-vibrant-blend: plus-lighter;
+    --gl-vibrant-icon: 0.65;
+    --gl-muted: rgb(235 235 245 / 0.6);
+    --gl-glass: rgb(40 40 40 / 0.62);
+    --gl-sidebar-glass: rgb(40 40 40 / 0.62);
+    --gl-glass-active: rgb(70 70 70 / 0.62);
+    --gl-glass-clear: rgb(255 255 255 / 0.12);
+    --gl-glass-clear-active: rgb(255 255 255 / 0.24);
+    --gl-edge: rgb(255 255 255 / 0.08);
+    --gl-drop: transparent;
+    --gl-selection: rgb(255 255 255 / 0.145);
+    --gl-tab-selection: transparent;
+    --gl-tab-well: rgb(0 0 0 / 0.25);
+    --gl-tab-vivid: #fff 18%;
+    --gl-lens: rgb(255 255 255 / 0.055);
+    --gl-lens-drop: transparent;
+    --gl-segment-track: transparent;
+    --gl-segment-thumb: rgb(235 235 245 / 0.3);
+    --gl-segment-label: rgb(255 255 255);
+    --gl-segment-lens: transparent;
+    --gl-surface: rgb(28 28 31 / 0.86);
+    --gl-surface-edge: rgb(255 255 255 / 0.13);
+    --gl-shadow: rgb(0 0 0 / 0.38);
+    --gl-highlight: rgb(235 235 245 / 0.13);
+    --gl-hover: rgb(255 255 255 / 0.1);
+    --gl-separator: rgb(235 235 245 / 0.16);
+    --gl-destructive: #ff4245;
+    --gl-track: rgb(235 235 245 / 0.3);
+    --gl-rail: rgb(255 255 255 / 0.1);
+    --gl-within: rgb(255 255 255 / 0.09);
+    --gl-within-active: rgb(255 255 255 / 0.17);
+    --gl-dialog-action: rgb(255 255 255 / 0.15);
+    --gl-dialog-action-active: rgb(255 255 255 / 0.24);
+    --gl-on: #30d158;
+    --gl-fill: #0091ff;
+    --gl-ring: rgb(255 255 255 / 0.5);
+  --gl-lens-shine: 1;
+    --gl-rim-shine: 0.13;
+  }
+}
+
+/* Corners */
+
+/* Corners are round unless --gl-corner-shape says otherwise: squircle, or
+   whatever else CSS's corner-shape takes. That property isn't handed down as
+   a custom one is, so everything of this library's takes its shape from the
+   one that is, and a control's parts are shaped as it is. The glass's rim,
+   its light and its bend follow whatever shape that comes to (see lens.ts).
+   Chrome and Edge shape corners from 139, and Safari from 27.3; elsewhere
+   they stay round. The selector weighs nothing, so a corner-shape set on any
+   one thing wins. */
+:where([class^="gl-"], [class*=" gl-"], .gl-input-trailing kbd, .gl-radio input, .gl-stepper button, .gl-select select, .gl-spinner > span),
+:where([class^="gl-"], [class*=" gl-"])::before,
+:where([class^="gl-"], [class*=" gl-"])::after {
+  corner-shape: var(--gl-corner-shape, round);
+}
+
+/* Glass */
+
+.gl-glass {
+  position: relative;
+  background-color: var(--gl-glass);
+  background-image: var(--gl-rim, none);
+  background-size: 100% 100%;
+  --gl-finish: brightness(var(--gl-gain, 1)) saturate(var(--gl-saturate, 1.5));
+  -webkit-backdrop-filter: blur(var(--gl-blur, 6px)) var(--gl-filter, var(--gl-finish));
+  backdrop-filter: blur(var(--gl-blur, 6px)) var(--gl-filter, var(--gl-finish));
+  box-shadow:
+    inset 0 0 0 0.5px var(--gl-edge),
+    0 1px 3px var(--gl-drop);
+}
+
+/* Glass that paints its rim (see refraction.ts) draws its edge line there,
+   under the light, which an inset shadow would cover. */
+.gl-glass[data-rim] {
+  box-shadow: 0 1px 3px var(--gl-drop);
+}
+
+/* Glass that draws its own bent rim (see drawn.ts) keeps the drawing under
+   everything else it holds, and its lit rim over the drawing. */
+.gl-glass[data-drawn] {
+  isolation: isolate;
+}
+
+/* Glass that draws its whole face has nothing left to frost or tint. */
+.gl-glass[data-drawn="whole"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.gl-drawn {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.gl-drawn > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gl-drawn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gl-rim, none) 0 0 / 100% 100%;
+}
+
+.gl-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 240px at var(--gl-x, 50%) var(--gl-y, 50%),
+    rgb(255 255 255 / 0.035),
+    rgb(255 255 255 / 0.025) 50%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 220ms ease-in-out;
+}
+
+.gl-glass[data-pressed]::after {
+  opacity: 1;
+  transition-duration: 0s;
+}
+
+/* Apple's two glasses, as SwiftUI names them. Regular frosts what's behind
+   it, so anything reads on it; clear lets it through, bent at the rim but
+   hardly softened or tinted. */
+.gl-glass[data-variant="regular"] {
+  --gl-blur: 16px;
+}
+
+.gl-glass[data-variant="clear"] {
+  --gl-blur: 0.5px;
+  background-color: var(--gl-glass-clear);
+}
+
+/* Tinted, the glass takes the colour and still shows what's behind it. */
+/* As SwiftUI's tinted glass: nearly the colour itself on regular glass, and
+   a little more of what's behind it on clear. */
+.gl-glass[data-tint] {
+  background-color: color-mix(in srgb, var(--gl-tint) 86%, transparent);
+}
+
+.gl-glass[data-tint][data-variant="clear"] {
+  background-color: color-mix(in srgb, var(--gl-tint) 70%, transparent);
+}
+
+/* Interactive glass answers a press as a control's does: lit under the
+   pointer, and (see usePress) grown and pulled after a drag. */
+.gl-glass[data-interactive] {
+  cursor: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 200ms ease;
+}
+
+.gl-glass[data-interactive]::after {
+  background: radial-gradient(
+    circle 180px at var(--gl-x, 50%) var(--gl-y, 50%),
+    rgb(255 255 255 / 0.2),
+    rgb(255 255 255 / 0.07) 55%,
+    transparent
+  );
+}
+
+.gl-glass[data-interactive][data-pressed]:not([data-tint]) {
+  background-color: var(--gl-glass-active);
+  transition-duration: 0s;
+}
+
+.gl-glass[data-interactive][data-pressed][data-variant="clear"]:not([data-tint]) {
+  background-color: var(--gl-glass-clear-active);
+}
+
+/* Button */
+
+/* A control's size: `size` on it, or on a Modal for everything inside. With
+   none, each keeps its own. */
+:is(.gl-button, .gl-input, .gl-select, .gl-stepper, .gl-segmented, .gl-dialog)[data-size="sm"] {
+  --gl-control-size: 28px;
+  --gl-control-pad: 12px;
+  --gl-control-font: 13px;
+}
+
+:is(.gl-button, .gl-input, .gl-select, .gl-stepper, .gl-segmented, .gl-dialog)[data-size="md"] {
+  --gl-control-size: 32px;
+  --gl-control-pad: 14px;
+  --gl-control-font: 13px;
+}
+
+:is(.gl-button, .gl-input, .gl-select, .gl-stepper, .gl-segmented, .gl-dialog)[data-size="lg"] {
+  --gl-control-size: 40px;
+  --gl-control-pad: 16px;
+  --gl-control-font: 14px;
+}
+
+.gl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--gl-control-size, 40px);
+  padding: 0 var(--gl-control-pad, 16px);
+  border: 0;
+  border-radius: calc(var(--gl-control-size, 40px) / 2);
+  color: var(--gl-foreground);
+  font: inherit;
+  font-size: var(--gl-control-font, 14px);
+  cursor: pointer;
+  /* A long press keeps pressing, as on iOS, rather than selecting the label. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 200ms ease;
+  --gl-glass: var(--gl-field-glass);
+  --gl-glass-active: var(--gl-field-glass-active);
+  --gl-saturate: var(--gl-field-saturate);
+  --gl-gain: var(--gl-field-gain);
+  --gl-rim-shine: var(--gl-field-shine);
+  --gl-rim-lit: along;
+}
+
+/* A button is of the field's glass (see Input), as a pop-up button and a
+   toolbar's groups are: its rim lit along the top and bottom, and its faint
+   hairline outside. Filled or tinted, it keeps its colour under them. */
+.gl-button.gl-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--gl-field-inner),
+    0 0 0 0.5px var(--gl-field-outline),
+    1.5px 0 0 -0.5px var(--gl-field-shade),
+    -1.5px 0 0 -0.5px var(--gl-field-shade),
+    0 1px 3px var(--gl-drop);
+}
+
+.gl-button[data-icon] {
+  padding-left: calc(var(--gl-control-pad, 16px) - 4px);
+}
+
+.gl-button[data-icon="only"] {
+  width: var(--gl-control-size, 40px);
+  padding: 0;
+}
+
+.gl-button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* A tint colours a glass button's label, not its glass, which a pane of
+   tinted glass takes (see .gl-glass[data-tint]): the label would be lost on
+   it. Before what a press, the pointer and a fill set, which come after. */
+.gl-button[data-tint] {
+  background-color: var(--gl-glass);
+}
+
+/* Lights up at once when pressed, as on iOS, and fades on release. */
+.gl-button:is(:active, [data-pressed]) {
+  background-color: var(--gl-glass-active);
+  transition-duration: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-button:hover {
+    background-color: var(--gl-glass-active);
+  }
+}
+
+.gl-button:disabled {
+  background-color: var(--gl-glass);
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gl-button[data-destructive]:not([data-tint]) {
+  --gl-tint: var(--gl-destructive);
+}
+
+.gl-button:is([data-tint], [data-destructive]) {
+  color: var(--gl-tint);
+}
+
+.gl-button[data-variant="filled"] {
+  --gl-button-fill: var(--gl-tint, var(--gl-fill));
+  color: #fff;
+}
+
+/* One that deletes is of red glass, its label white: tinted as a pane of
+   glass is (see .gl-glass[data-tint]), so it still shows what's behind it,
+   where a filled one is the colour alone. It answers the pointer as a filled
+   one does. */
+.gl-button[data-destructive]:not([data-variant="filled"]) {
+  --gl-button-fill: color-mix(in srgb, var(--gl-tint) 86%, transparent);
+  color: #fff;
+}
+
+.gl-button:is([data-variant="filled"], [data-destructive]),
+.gl-button:is([data-variant="filled"], [data-destructive]):disabled {
+  background-color: var(--gl-button-fill);
+}
+
+.gl-button:is([data-variant="filled"], [data-destructive]):is(:active, [data-pressed]) {
+  background-color: color-mix(in srgb, var(--gl-button-fill) 85%, #000);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-button:is([data-variant="filled"], [data-destructive]):hover {
+    background-color: color-mix(in srgb, var(--gl-button-fill) 88%, #fff);
+  }
+
+  .gl-button:is([data-variant="filled"], [data-destructive]):hover:is(:active, [data-pressed]) {
+    background-color: color-mix(in srgb, var(--gl-button-fill) 85%, #000);
+  }
+}
+
+/* On the way to the width of what it now holds: what it holds stays at its
+   near end, and what doesn't fit yet is cut off. */
+.gl-button[data-morphing] {
+  justify-content: flex-start;
+  overflow: clip;
+  white-space: nowrap;
+}
+
+/* Its spinner comes in as --gl-spin goes from 0 to 1. Ahead of a label that
+   had no icon, it takes up its room as it comes, so the label slides over. */
+.gl-button-spinner {
+  opacity: var(--gl-spin, 1);
+  scale: calc(0.5 + 0.5 * var(--gl-spin, 1));
+}
+
+.gl-button-spinner[data-slide] {
+  margin-inline-end: calc((var(--gl-spin, 1) - 1) * 20px);
+}
+
+/* Busy: as it was at rest, but for the spinner, whatever the pointer does. */
+.gl-button.gl-button[data-loading] {
+  cursor: default;
+}
+
+.gl-button.gl-button[data-loading]:not([data-variant="filled"], [data-destructive]) {
+  background-color: var(--gl-glass);
+}
+
+.gl-button.gl-button[data-loading]:is([data-variant="filled"], [data-destructive]) {
+  background-color: var(--gl-button-fill);
+}
+
+.gl-button:focus-visible,
+.gl-tab:focus-visible,
+.gl-switch:focus-visible,
+.gl-menu-item:focus-visible {
+  outline: none;
+}
+
+/* Tab bar */
+
+/* The bar's padding is --gl-tab-inset. The selection fills its slot, less
+   --gl-thumb-inset on every side: none here, 2px on a segmented control. */
+.gl-tab-bar {
+  --gl-tab-width: 84px;
+  --gl-tab-height: 32px;
+  --gl-tab-inset: 4px;
+  --gl-thumb-inset: 0px;
+  --gl-lens-grow-x: 27px;
+  --gl-lens-grow-y: 20px;
+  position: relative;
+  display: inline-flex;
+  padding: var(--gl-tab-inset);
+  border-radius: calc(var(--gl-tab-height) / 2 + var(--gl-tab-inset));
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gl-tab-bar-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* A tab bar's glass, and a segmented control's, is the field's (see Input):
+   its tint, saturation and gain, its rim lit along the top and bottom, and
+   its faint hairline outside. */
+:is(.gl-tab-bar, .gl-segmented) > .gl-tab-bar-glass {
+  --gl-glass: var(--gl-field-glass);
+  --gl-saturate: var(--gl-field-saturate);
+  --gl-gain: var(--gl-field-gain);
+  --gl-rim-shine: var(--gl-field-shine);
+  --gl-rim-lit: along;
+}
+
+:is(.gl-tab-bar, .gl-segmented) > .gl-tab-bar-glass.gl-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--gl-field-inner),
+    0 0 0 0.5px var(--gl-field-outline),
+    1.5px 0 0 -0.5px var(--gl-field-shade),
+    -1.5px 0 0 -0.5px var(--gl-field-shade),
+    0 1px 3px var(--gl-drop);
+}
+
+.gl-tab-bar-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 260px at var(--gl-x, 20%) 50%,
+    rgb(255 255 255 / 0.09),
+    rgb(255 255 255 / 0.045) 60%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+:is(.gl-tab-bar, .gl-segmented)[data-lifted] .gl-tab-bar-glass::before {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+
+/* The labels, with room around them for the whole lifted lens, which
+   refracts them (see lens.ts): Safari paints none of a filter outside its
+   element. The room hangs outside the bar and takes no clicks. */
+.gl-tab-labels {
+  --gl-room-x: calc(var(--gl-lens-grow-x) / 2 + 4px);
+  --gl-room-y: calc(var(--gl-lens-grow-y) / 2 + 4px);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin: calc(var(--gl-room-y) * -1) calc(var(--gl-room-x) * -1);
+  padding: var(--gl-room-y) var(--gl-room-x);
+  pointer-events: none;
+  /* On a layer of their own, as the tint's copy of them is: a browser sets a
+     layer on whole pixels, so on a bar that isn't, labels beside a layer
+     would sit a pixel off the copy and jump as one gives way to the other. */
+  will-change: transform;
+}
+
+/* What the lifted lens shows in place of the labels: the same labels in full
+   colour, laid exactly over them and seen only through the lens. */
+.gl-tab-lensed {
+  position: absolute;
+  top: var(--gl-tab-inset);
+  left: var(--gl-tab-inset);
+  color: var(--gl-tab-selected, var(--gl-foreground));
+  visibility: hidden;
+}
+
+:is(.gl-tab-bar, .gl-segmented)[data-lensing] .gl-tab-tint {
+  visibility: hidden;
+}
+
+.gl-tab,
+.gl-tab-copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--gl-tab-width);
+  height: var(--gl-tab-height);
+  font: inherit;
+  font-size: 14px;
+}
+
+.gl-tab {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--gl-tab-height) / 2);
+  color: var(--gl-muted);
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-touch-callout: none;
+  transition: color 200ms ease;
+}
+
+.gl-tab:focus-visible {
+  outline: none;
+}
+
+/* A tab's own label, wrapped so its colour can change at once, without the
+   tab's colour transition. While the selection is over the selected tab (no
+   data-away), it draws that tab's label alone: drawn twice, the copy on its
+   own layer lands a fraction of a pixel off and the label beneath fringes it.
+   Transparent, not hidden, so the tab keeps its name. */
+.gl-tab-face {
+  display: contents;
+}
+
+.gl-tab-bar:not([data-away]) .gl-tab[data-selected] > .gl-tab-face {
+  color: transparent;
+}
+
+/* A label alone, centred by its letters: its box is trimmed to the height of
+   the capitals above the baseline, so neither the font's ascent and descent
+   nor the page's line height moves it off centre. Browsers without text-box
+   centre its line box instead. */
+.gl-tab-text {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Tabs with icons, as in an iOS tab bar: each icon over a small label, the
+   others in full colour and the selected one in --gl-tab-selected. */
+.gl-tab-bar[data-icons] {
+  --gl-tab-width: 72px;
+  --gl-tab-height: 52px;
+  --gl-lens-grow-x: 24px;
+  --gl-lens-grow-y: 16px;
+  --gl-tab-selected: color-mix(in srgb, var(--gl-fill), var(--gl-tab-vivid));
+}
+
+.gl-tab-bar[data-icons] :is(.gl-tab, .gl-tab-copy) {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.gl-tab-bar[data-icons] .gl-tab {
+  color: var(--gl-foreground);
+}
+
+.gl-tab-icon {
+  display: flex;
+}
+
+.gl-tab-icon > svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-tab:hover {
+    color: var(--gl-foreground);
+  }
+}
+
+.gl-tab-lens,
+.gl-tab-tint,
+.gl-segmented-thumb {
+  position: absolute;
+  top: calc(var(--gl-tab-inset) + var(--gl-thumb-inset));
+  left: calc(var(--gl-tab-inset) + var(--gl-thumb-inset));
+  width: calc(var(--gl-tab-width) - 2 * var(--gl-thumb-inset));
+  height: calc(var(--gl-tab-height) - 2 * var(--gl-thumb-inset));
+  border-radius: calc(var(--gl-tab-height) / 2 - var(--gl-thumb-inset));
+  pointer-events: none;
+  transform: translateX(calc(var(--gl-tab-width) * var(--gl-index, 0)));
+  transition: opacity 140ms ease;
+  will-change: transform;
+}
+
+.gl-tab-tint {
+  z-index: 1;
+  overflow: hidden;
+  color: var(--gl-tab-selected, var(--gl-foreground));
+}
+
+/* The labels again, set back by the tint's inset so they line up. */
+.gl-tab-row {
+  display: flex;
+  height: var(--gl-tab-height);
+  margin: calc(var(--gl-thumb-inset) * -1) 0 0 calc(var(--gl-thumb-inset) * -1);
+  transform: translateX(calc(var(--gl-tab-width) * var(--gl-index, 0) * -1));
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Lifted, the lens casts iOS's shadow (fitted to iOS 26.1), faded in with its
+   lift (--gl-lift) and kept to iOS's size against its own stretch
+   (--gl-lift-y). The page's --gl-lens-drop colours it: none on a dark page. */
+.gl-tab-lens.gl-glass {
+  z-index: 2;
+  background-color: transparent;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 calc(7px / var(--gl-lift-y, 1)) calc(11px / var(--gl-lift-y, 1))
+    color-mix(in srgb, var(--gl-lens-drop) calc(var(--gl-lift, 0) * 100%), transparent);
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.gl-tab-bar[data-lifted] .gl-tab-lens.gl-glass {
+  background-color: var(--gl-lens);
+  transition-duration: 100ms;
+}
+
+.gl-tab-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gl-selection);
+  transition: opacity 140ms ease;
+}
+
+/* A tab bar's selection is iOS's: darker than the bar in either theme (a dark
+   bar's 60 over a 30 page holds a 34 selection, a light one's 253 over white
+   a 234), which keeps the selected tab's colour legible over a bright
+   picture. On a light bar it is the grey over the label (--gl-tab-selection);
+   on a dark one a well under it (--gl-tab-well), on the tint, so the label
+   keeps its colour, and it gives way to the lens as that lifts. The colour is
+   iOS's too: lighter than --gl-fill on a dark bar, darker on a light one
+   (--gl-tab-vivid). */
+.gl-tab-bar .gl-tab-lens::before {
+  background: var(--gl-tab-selection);
+}
+
+.gl-tab-bar .gl-tab-tint {
+  background-color: var(--gl-tab-well);
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.gl-tab-bar[data-lifted] .gl-tab-tint {
+  background-color: transparent;
+  transition-duration: 100ms;
+}
+
+.gl-tab-bar[data-lensing] .gl-tab-tint {
+  visibility: visible;
+}
+
+.gl-tab-bar[data-lensing] .gl-tab-row {
+  visibility: hidden;
+}
+
+/* The lens's copy of the labels lies over the well as it comes and goes. */
+.gl-tab-bar .gl-tab-lensed {
+  z-index: 2;
+}
+
+.gl-tab-lens[data-pressed]::after {
+  opacity: 0.2;
+}
+
+.gl-tab-bar[data-lifted] .gl-tab-lens::before {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+
+/* The lifted lens's rim comes and goes with its lift (--gl-lift), as iOS's
+   does: it is gone by the time the lens is back to the selection's size, not
+   cut off there. */
+.gl-tab-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--gl-lift, 0);
+}
+
+:is(.gl-tab-bar, .gl-segmented)[data-refracting] .gl-tab-rim {
+  background: var(--gl-rim, none) 0 0 / 100% 100%;
+}
+
+/* On a light page (data-light), where a faint lens is lost against light
+   glass, the lifted lens stands out as iOS 26.1's does: it drops under the
+   labels and bends the bar's glass and the page behind it, where the browser
+   can (--gl-filter), and takes iOS's brighter rim. The labels it bends on its
+   own, so they bend once. At rest it lies over the labels, as before. */
+:is(.gl-tab-bar, .gl-segmented)[data-refracting][data-light] .gl-tab-rim {
+  background-image: var(--gl-rim-bright, var(--gl-rim, none));
+}
+
+.gl-segmented[data-refracting][data-light] .gl-tab-lens.gl-glass,
+.gl-tab-bar[data-under][data-light] .gl-tab-lens.gl-glass {
+  z-index: 0;
+}
+
+.gl-tab-bar[data-under][data-light] .gl-tab-lens.gl-glass {
+  -webkit-backdrop-filter: var(--gl-filter, none);
+  backdrop-filter: var(--gl-filter, none);
+}
+
+/* A segmented control's bend is one strength, so it's the rim that holds it:
+   it lifts and settles with the rim's light. */
+.gl-segmented[data-refracting][data-light] .gl-tab-rim {
+  -webkit-backdrop-filter: var(--gl-filter, none);
+  backdrop-filter: var(--gl-filter, none);
+}
+
+/* A tab bar's lens on a light page changes over with its lift, so the
+   selected label never changes colour at once: the grey of the selection,
+   which lies over the label at rest, fades as the lens lifts (--gl-rest),
+   the lens drops under the labels once it's gone (data-under), and only then
+   does its fill come in (--gl-under), as its bend does. Settling, the same
+   in reverse. */
+.gl-tab-bar[data-light] .gl-tab-lens::before {
+  opacity: var(--gl-rest, 1);
+  transition: none;
+}
+
+.gl-tab-bar[data-light] .gl-tab-lens.gl-glass {
+  background-color: color-mix(in srgb, var(--gl-lens) calc(var(--gl-under, 0) * 100%), transparent);
+  transition: opacity 140ms ease;
+}
+
+:is(.gl-tab-bar, .gl-segmented)[data-hidden] :is(.gl-tab-lens, .gl-tab-tint, .gl-segmented-thumb),
+:is(.gl-tab-bar, .gl-segmented):not([data-ready]):not(:has([data-selected])) :is(.gl-tab-lens, .gl-tab-tint, .gl-segmented-thumb) {
+  opacity: 0;
+}
+
+/* Segmented control, sized as iOS 26.1's, measured from UIKit: a 32px
+   capsule, segments of 13px labels, and under the selected one a thumb inset
+   2px on every side. Held, the thumb fades and the lens lifts in its place,
+   24px wider and 16px taller. Its track is the tab bar's glass. On a light
+   page it's tinted with iOS's track fill (--gl-segment-track), or the white
+   thumb would vanish against a white page; on a dark one it's the glass
+   alone, exactly as the tab bar's. */
+.gl-segmented {
+  --gl-tab-width: 84px;
+  --gl-tab-height: var(--gl-control-size, 32px);
+  --gl-tab-inset: 0px;
+  --gl-thumb-inset: 2px;
+  --gl-lens-grow-x: 24px;
+  --gl-lens-grow-y: 16px;
+  --gl-tab-selected: var(--gl-segment-label);
+  position: relative;
+  display: inline-flex;
+  border-radius: calc(var(--gl-tab-height) / 2);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gl-segmented > .gl-tab-bar-glass {
+  background-image: var(--gl-rim, none), linear-gradient(var(--gl-segment-track) 0 0);
+}
+
+.gl-segmented :is(.gl-tab, .gl-tab-copy) {
+  font-size: 13px;
+}
+
+/* Every label in full colour, the selected one in medium, as UIKit sets it.
+   With no colour to change under the thumb, there's no tint: a second copy
+   of a label drawn over it would thicken it. */
+.gl-segmented .gl-tab,
+.gl-segmented .gl-tab:hover {
+  color: var(--gl-segment-label);
+}
+
+.gl-segmented :is(.gl-tab, .gl-tab-copy)[data-selected] {
+  font-weight: 500;
+}
+
+.gl-segmented .gl-tab-tint {
+  display: none;
+}
+
+.gl-segmented-thumb {
+  background: var(--gl-segment-thumb);
+}
+
+.gl-segmented[data-lifted] .gl-segmented-thumb {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+
+.gl-segmented .gl-tab-lens::before {
+  content: none;
+}
+
+.gl-segmented[data-lifted] .gl-tab-lens.gl-glass {
+  background-color: var(--gl-segment-lens);
+  transition-duration: 100ms;
+}
+
+/* Input */
+
+.gl-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  height: var(--gl-control-size, 40px);
+  padding: 0 var(--gl-control-pad, 14px);
+  border-radius: calc(var(--gl-control-size, 40px) / 2);
+  color: var(--gl-foreground);
+  --gl-glass: var(--gl-field-glass);
+  --gl-saturate: var(--gl-field-saturate);
+  --gl-gain: var(--gl-field-gain);
+  --gl-rim-shine: var(--gl-field-shine);
+  --gl-rim-lit: along;
+}
+
+/* A rim lit along its very edge would be covered by an inset line: the
+   field's edge is a faint hairline outside it instead, a little darker at its
+   ends, where the rim catches no light. macOS draws both about three times as
+   strong, which reads as a border here. */
+.gl-input.gl-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--gl-field-inner),
+    0 0 0 0.5px var(--gl-field-outline),
+    1.5px 0 0 -0.5px var(--gl-field-shade),
+    -1.5px 0 0 -0.5px var(--gl-field-shade),
+    0 1px 3px var(--gl-drop);
+}
+
+.gl-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-size: var(--gl-control-font, 14px);
+}
+
+.gl-input input::placeholder {
+  color: var(--gl-placeholder);
+}
+
+.gl-input input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.gl-input-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--gl-placeholder);
+  opacity: var(--gl-vibrant-icon);
+}
+
+.gl-input-icon {
+  display: grid;
+  place-items: center;
+}
+
+.gl-input-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Over a picture the glass is drawn, and the placeholder and icon are mixed
+   into the drawing. Glass that frosts the page has nothing of it to mix into. */
+.gl-input[data-drawn] input:placeholder-shown,
+.gl-input[data-drawn] .gl-input-icon {
+  mix-blend-mode: var(--gl-vibrant-blend);
+}
+
+.gl-input[data-drawn] input:placeholder-shown {
+  caret-color: var(--gl-vibrant);
+}
+
+.gl-input[data-drawn] input::placeholder,
+.gl-input[data-drawn] .gl-input-icon {
+  color: var(--gl-vibrant);
+}
+
+.gl-input[data-focus-ring] {
+  outline: none;
+}
+
+/* What's at its far end is quieter than its text, and a key there is drawn
+   as one. */
+.gl-input-trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--gl-placeholder);
+  font-size: 12px;
+}
+
+.gl-input-trailing kbd {
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  color: var(--gl-muted);
+  background: var(--gl-within);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, currentColor 30%, transparent);
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.gl-input-trailing:has(> kbd:only-child) {
+  margin-inline-end: -4px;
+}
+
+/* macOS's: a filled disc with the cross cut out of it, about the middle of
+   the field's round end. */
+.gl-input-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: min(32px, 100%);
+  margin-inline-end: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--gl-input-clear);
+  background: none;
+  cursor: pointer;
+}
+
+.gl-input-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.gl-input-clear:active {
+  color: var(--gl-foreground);
+}
+
+/* Its text dims, not its glass: a field that can't be typed in is still there. */
+.gl-input:has(input:disabled) {
+  color: var(--gl-placeholder);
+}
+
+.gl-input input:disabled {
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.gl-input:has(input:disabled) .gl-input-icon,
+.gl-input input:disabled::placeholder {
+  opacity: 0.5;
+}
+
+/* Switch and slider thumbs */
+
+/* At rest, a white knob. Held, it lifts into clear glass, a lens that bends the
+   track under its rim (see lens.ts), so the blur and brightening clear as it
+   lifts and the track shows through true, all but a little frost:
+   --gl-thumb-frost, the blur kept on the lifted glass. */
+.gl-switch-thumb,
+.gl-slider-thumb {
+  --gl-settled: calc(1 - var(--gl-lift, 0));
+  --gl-thumb-blur: calc(2px * var(--gl-settled) + var(--gl-thumb-frost, 0.5px) * var(--gl-lift, 0));
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--gl-thumb-blur)) brightness(calc(1 + 0.15 * var(--gl-settled))) saturate(1.5);
+  backdrop-filter: blur(var(--gl-thumb-blur)) brightness(calc(1 + 0.15 * var(--gl-settled))) saturate(1.5);
+}
+
+/* A thumb's shadows are the costliest thing a browser first draws in a
+   control, and its frosting of what's behind it the next, so a modal draws
+   both once ahead of its first opening (see useAhead), on a stand-in for a
+   thumb it may hold. */
+.gl-ahead-thumb {
+  -webkit-backdrop-filter: blur(2px) brightness(1.15) saturate(1.5);
+  backdrop-filter: blur(2px) brightness(1.15) saturate(1.5);
+}
+
+.gl-switch-thumb,
+.gl-slider-thumb,
+.gl-ahead-thumb {
+  box-shadow:
+    0 6px 24px rgb(0 0 0 / 0.2),
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.5),
+    inset 0 2px 1px rgb(255 255 255 / 0.45),
+    inset 2px 7px 24px rgb(0 0 0 / 0.09),
+    inset -2px -7px 24px rgb(255 255 255 / 0.16);
+}
+
+.gl-ahead-thumb {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 55px;
+  height: 34px;
+  border-radius: 999px;
+}
+
+.gl-thumb-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+}
+
+/* Switch */
+
+.gl-switch {
+  /* Drawn 160 by 67, at the scale that makes it a whole, even 26px high (and
+     62 wide). Its thumb is drawn apart from its track (it's transformed, and
+     frosts what's behind it), and a browser sets each on the pixel grid by
+     itself: at 25.125px high, half of which is a fraction of a px, the thumb
+     came to rest as much as half a px low, more room over it than under. The
+     thumb's travel in switch.tsx is at this scale too. */
+  --gl-scale: calc(26 / 67);
+  position: relative;
+  flex: none;
+  width: calc(160px * var(--gl-scale));
+  height: calc(67px * var(--gl-scale));
+  height: round(calc(67px * var(--gl-scale)), 2px);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.gl-switch::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((67px * var(--gl-scale) - 44px) / 2)) -8px;
+}
+
+/* What the lifted thumb refracts: the track, with room around it for the
+   whole lens, since Safari paints none of a filter outside its element. */
+.gl-switch-bed {
+  position: absolute;
+  inset: -6px -12px;
+  pointer-events: none;
+}
+
+.gl-switch-track,
+.gl-switch-fill {
+  position: absolute;
+  border-radius: 999px;
+}
+
+/* Off, the track is the page's grey unless --gl-off says otherwise; on, it's
+   --gl-on, which fades in over it. */
+.gl-switch-track {
+  inset: 6px 12px;
+  background: var(--gl-off, var(--gl-track));
+}
+
+.gl-switch-fill {
+  inset: 0;
+  background: var(--gl-on);
+  opacity: 0;
+}
+
+/* What the lifted thumb shows in place of the track: the track as Aave's
+   switch draws it, a little smaller so the glass rings it, growing as the
+   thumb does. It's seen only through the thumb (see lens.ts). */
+.gl-switch-inset {
+  visibility: hidden;
+}
+
+/* Centred by margins rather than a transform: WebKit sizes a filter's box by
+   its content's untransformed layout, so nothing may sit past it even before
+   a transform moves it back. */
+.gl-switch-inset .gl-switch-track {
+  inset: 0;
+  width: calc((100% - 24px) * (0.85 + 0.1 * var(--gl-lift, 0)));
+  height: calc((100% - 12px) * 0.75 * (0.525 + 0.45 * var(--gl-lift, 0)));
+  margin: auto;
+}
+
+.gl-switch-thumb {
+  top: 50%;
+  left: calc(-21.95px * var(--gl-scale));
+  width: calc(146px * var(--gl-scale));
+  height: calc(92px * var(--gl-scale));
+  transform: translate(0, -50%) scale(0.65);
+}
+
+.gl-switch[aria-checked="true"] .gl-switch-fill {
+  opacity: 1;
+}
+
+.gl-switch[aria-checked="true"] .gl-switch-thumb {
+  transform: translate(calc(57.9px * var(--gl-scale)), -50%) scale(0.65);
+}
+
+.gl-switch:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Slider */
+
+.gl-slider {
+  position: relative;
+  width: 100%;
+  height: 40px;
+}
+
+/* What the lifted thumb refracts, with room around the track for the whole lens. */
+.gl-slider-bed {
+  position: absolute;
+  inset: -4px -16px;
+  pointer-events: none;
+}
+
+.gl-slider-track {
+  position: absolute;
+  inset: 21px 16px auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--gl-rail);
+}
+
+/* Ends under the middle of the thumb, where a lifted thumb shows it. It's
+   rounded rather than clipped by the track, since Safari can't refract
+   content clipped round its corners. */
+.gl-slider-fill {
+  display: block;
+  width: calc((100% - 36px) * var(--gl-progress) + 18px);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gl-fill);
+}
+
+/* What the lifted thumb shows in place of the track: the track as Aave's
+   slider draws it, a little thicker as if magnified, growing as the thumb
+   does. It's
+   seen only through the thumb (see lens.ts). --gl-slider-line sets how thick
+   it is once the thumb is fully lifted, and --gl-slider-bend how far the
+   thumb's rim bends it. */
+.gl-slider-magnified {
+  visibility: hidden;
+}
+
+.gl-slider-magnified .gl-slider-track {
+  inset: 0 16px;
+  height: calc(var(--gl-slider-line, 8px) * (0.6 + 0.4 * var(--gl-lift, 0)));
+  margin: auto 0;
+  border-radius: 999px;
+}
+
+/* Within a few pixels of either end, the fill gives way from the middle of
+   the thumb to the end of the track, so through the thumb an empty slider
+   shows no fill and a full one no bare track. */
+.gl-slider-magnified .gl-slider-fill {
+  --gl-travel: calc((100% - 36px) * var(--gl-progress));
+  width: calc(
+    var(--gl-travel) + min(18px, var(--gl-travel) * 4) + max(0px, 18px - (100% - 36px - var(--gl-travel)) * 4)
+  );
+}
+
+.gl-slider-thumb {
+  top: 0;
+  left: calc((100% - 36px) * var(--gl-progress) - 12px);
+  width: 60px;
+  height: 40px;
+  scale: 0.6;
+}
+
+.gl-slider input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gl-slider input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+}
+
+/* The native thumb only takes the touch; the glass thumb is drawn beneath.
+   iOS shades the native one even without its appearance, so hide it. */
+.gl-slider input::-webkit-slider-thumb {
+  width: 36px;
+  height: 40px;
+  margin-top: -17px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+  /* A touch on the thumb drags it rather than scrolling the page; the rest of
+     the track still scrolls. Blocking touchmove instead would stop Safari's
+     own drag. */
+  touch-action: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.gl-slider input::-moz-range-track {
+  height: 6px;
+  background: transparent;
+}
+
+.gl-slider input::-moz-range-thumb {
+  width: 36px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+
+.gl-slider:has(input:focus-visible) .gl-slider-thumb {
+  outline: none;
+}
+
+.gl-slider:has(input:disabled) {
+  opacity: 0.35;
+}
+
+.gl-slider input:disabled {
+  cursor: default;
+}
+
+/* Menu */
+
+.gl-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.gl-menu-card {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 200px;
+  border-radius: 20px;
+  color: var(--gl-foreground);
+  font-size: 14px;
+  transform-origin: calc(100% - 20px) 20px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gl-menu-card[data-held="start"] {
+  right: auto;
+  left: 0;
+  transform-origin: 20px 20px;
+}
+
+/* With no room below it rises from the trigger's foot (see menu.tsx). */
+.gl-menu-card[data-side="top"] {
+  top: auto;
+  bottom: 0;
+}
+
+.gl-menu-card[data-phase="leaving"] {
+  pointer-events: none;
+}
+
+/* Drawn ahead of its first opening (see menu.tsx): too faint to see, and
+   fixed so that it adds nothing to scroll. */
+.gl-menu-card[data-phase="ahead"] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+/* Grown from the corner it's held by, so that nothing on the page is counted
+   as having shifted. */
+.gl-menu-card[data-phase="ahead"] .gl-menu-surface {
+  right: auto;
+  left: 0;
+}
+
+/* The card is glass like any other (see .gl-glass), frosted further so its
+   items read over anything, and lifted off the page by a wider shadow. */
+.gl-menu-surface.gl-glass {
+  --gl-blur: 12px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 0.5px var(--gl-edge),
+    0 12px 40px var(--gl-shadow);
+  pointer-events: none;
+}
+
+.gl-menu-surface.gl-glass[data-rim] {
+  box-shadow: 0 12px 40px var(--gl-shadow);
+}
+
+.gl-menu-card[data-held="start"] .gl-menu-surface {
+  right: auto;
+  left: 0;
+}
+
+/* While it's a drop on its way to or from the trigger (see menu.tsx), its lit
+   rim, painted for the card's shape, is left off for an edge that follows its
+   own. As it lands (--gl-landed, from 0 to 1) the one gives way to the other,
+   so that the card it comes to rest as is the one it already looks. */
+.gl-menu-card[data-morphing] .gl-menu-surface.gl-glass {
+  --gl-drop-edge: calc(1 - var(--gl-landed, 0));
+  background-image: none;
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--gl-edge) calc(var(--gl-drop-edge) * 100%), transparent),
+    inset 0 1px 1px rgb(255 255 255 / calc(0.22 * var(--gl-drop-edge))),
+    inset 0 -1px 1px rgb(255 255 255 / calc(0.08 * var(--gl-drop-edge))),
+    inset 0 0 10px rgb(255 255 255 / calc(0.12 * var(--gl-drop-edge))),
+    0 12px 40px var(--gl-shadow);
+}
+
+/* Glass that draws its rim itself (see .gl-drawn) has it all the way. */
+.gl-menu-card[data-morphing] .gl-menu-surface.gl-glass:not([data-drawn])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gl-rim, none) 0 0 / 100% 100%;
+  opacity: var(--gl-landed, 0);
+}
+
+.gl-menu-glyph {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+
+.gl-menu-card[data-held="start"] .gl-menu-glyph {
+  right: auto;
+  left: 0;
+}
+
+.gl-menu-glyph > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gl-menu-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+}
+
+.gl-menu-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.025));
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.gl-menu-card[data-pressed]::after {
+  opacity: 1;
+}
+
+.gl-menu-plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 14px;
+  background: var(--gl-highlight);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 100ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 80ms ease-out;
+}
+
+.gl-menu-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 14px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gl-menu-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The icons' column: an icon of any width sits in the middle of it, so the
+   labels after it start on one line. */
+.gl-menu-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.gl-menu-icon > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gl-menu-item:focus-visible {
+  outline: none;
+  background: var(--gl-highlight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-menu-item:hover:not(:disabled) {
+    background: var(--gl-highlight);
+  }
+}
+
+.gl-menu-card[data-scrubbing] .gl-menu-item {
+  background: transparent;
+  outline: none;
+}
+
+.gl-menu-item[data-destructive] {
+  color: var(--gl-destructive);
+}
+
+.gl-menu-item:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.gl-menu-separator {
+  flex: none;
+  margin: 7px 11px;
+  border-top: 0.5px solid var(--gl-separator);
+}
+
+/* A context menu's area (see context-menu.tsx). A finger held on it opens
+   the menu, not the system's callout or a selection. */
+@media (pointer: coarse) {
+  .gl-context-menu {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Its card is a menu's, over the page at the point it was asked for: a
+   popover, with none of what a browser draws one with. */
+.gl-menu-card.gl-context-menu-card {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(320px, 100vw - 16px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  outline: none;
+}
+
+/* Its glass grows from the corner on the point, and what it lists with it. */
+.gl-context-menu-card .gl-menu-surface {
+  right: auto;
+  left: 0;
+}
+
+.gl-context-menu-card[data-x="end"] .gl-menu-surface {
+  right: 0;
+  left: auto;
+}
+
+.gl-context-menu-card[data-y="end"] .gl-menu-surface {
+  top: auto;
+  bottom: 0;
+}
+
+.gl-context-menu-card .gl-menu-content {
+  transform-origin: 0 0;
+  max-height: min(360px, 70vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gl-context-menu-card .gl-menu-content::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.gl-context-menu-card[data-x="end"] .gl-menu-content {
+  transform-origin: 100% 0;
+}
+
+.gl-context-menu-card[data-y="end"] .gl-menu-content {
+  transform-origin: 0 100%;
+}
+
+.gl-context-menu-card[data-x="end"][data-y="end"] .gl-menu-content {
+  transform-origin: 100% 100%;
+}
+
+.gl-context-menu-card[data-phase="ahead"] {
+  top: 0;
+  left: 0;
+}
+
+/* A combobox is an input with a list under it: the list a card of glass as
+   a menu's, as wide as the field. */
+.gl-combobox {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 360px;
+}
+
+.gl-combobox-field.gl-input {
+  max-width: none;
+  padding-inline-end: 40px;
+}
+
+.gl-combobox-toggle {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--gl-foreground);
+  background: transparent;
+  opacity: 0.6;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gl-combobox-toggle > svg {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gl-combobox-toggle[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.gl-combobox[data-disabled] .gl-combobox-toggle {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Over the page whatever it's in (see combobox.tsx): a popover, with none
+   of what a browser draws one with. */
+.gl-combobox-card {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: visible;
+  color: var(--gl-foreground);
+  background: none;
+  font-size: 14px;
+}
+
+/* Its glass grows out of the field (see combobox.tsx): down from its top
+   under the field, or up from its bottom over it. */
+/* Its glass and what it lists come out of the field's side of it, at one scale. */
+.gl-combobox-card > .gl-menu-surface {
+  transform-origin: 50% 0;
+}
+
+.gl-combobox-card[data-side="top"] > .gl-menu-surface {
+  transform-origin: 50% 100%;
+}
+
+.gl-combobox-card[data-side="top"] > .gl-combobox-list {
+  transform-origin: 50% calc(100% + 6px);
+}
+
+.gl-combobox-card[data-phase="leaving"] {
+  pointer-events: none;
+}
+
+/* Drawn ahead of its first opening (see menu.tsx): too faint to see. */
+.gl-combobox-card[data-phase="ahead"] {
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+/* What it lists scrolls within the card, clear of its corners: 6px in from
+   its top and its bottom, and 3px in from the side its scrollbar is on. A
+   scrollbar that ran the card's whole height would end outside the round of
+   its corners. An option the keys bring into view stops at the list's edge,
+   as far clear of the card's. */
+.gl-combobox-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: calc(min(var(--gl-combobox-height, 264px), var(--gl-combobox-room, 264px)) - 12px);
+  margin-block: 6px;
+  margin-inline-end: 3px;
+  padding-inline: 6px 3px;
+  border-radius: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Hide native OS scrollbars completely inside glass lists. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* The card's top, which its glass comes out of too. */
+  transform-origin: 50% -6px;
+}
+
+/* The lit option's plate, a menu's: as wide as an option whatever the
+   list's width comes to. */
+.gl-combobox-list > .gl-menu-plate {
+  left: auto;
+  inset-inline-start: 6px;
+  width: calc(100% - 9px);
+}
+
+.gl-combobox-option {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gl-combobox-option > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gl-combobox-option > svg {
+  flex: none;
+}
+
+.gl-combobox-option[aria-disabled="true"] {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.gl-combobox-empty {
+  padding: 8px 12px;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-menu-plate {
+    transition: opacity 80ms ease-out;
+  }
+
+  .gl-menu-card,
+  .gl-combobox-card {
+    animation: gl-menu-fade 100ms ease-out;
+  }
+}
+
+@keyframes gl-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Where the system is asked for less transparency, glass is a solid surface:
+   its own tint, laid over the page's canvas colour, with nothing behind
+   showing through, bent or frosted. Asked for more contrast, it's the same:
+   a Mac turns the one on with the other, and not every browser hears of the first. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .gl-glass {
+    background-color: Canvas;
+    background-image: linear-gradient(var(--gl-glass), var(--gl-glass));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .gl-switch-thumb,
+  .gl-slider-thumb {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* The thumbs fade their faces from script as they lift. */
+  .gl-thumb-face {
+    opacity: 1 !important;
+  }
+
+  .gl-drawn {
+    display: none;
+  }
+
+  .gl-input[data-drawn] :is(input, .gl-input-icon) {
+    mix-blend-mode: normal;
+    caret-color: auto;
+  }
+
+  .gl-input[data-drawn] input::placeholder,
+  .gl-input[data-drawn] .gl-input-icon {
+    color: var(--gl-placeholder);
+  }
+}
+
+/* And for more contrast it has an edge that tells it from what it lies on. */
+@media (prefers-contrast: more) {
+  .gl-glass {
+    outline: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+/* A sheet or a dialog is a <dialog> the size of the window, clear but for
+   the scrim that dims the page and the glass that comes over it. */
+.gl-sheet,
+.gl-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  /* Clipped, not hidden, where a browser can: focus on something still out
+     of sight, as the sheet slides in, must not scroll it into view. */
+  overflow: clip;
+  background: none;
+  color: var(--gl-foreground);
+}
+
+.gl-sheet:not([open]),
+.gl-dialog:not([open]) {
+  display: none;
+}
+
+/* Drawn ahead of its first opening (see useAhead): in the page, all but
+   transparent and out of reach, with a stand-in for what it will hold. */
+:is(.gl-sheet, .gl-dialog)[data-ahead]:not([open]) {
+  display: block;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.gl-dialog[data-ahead]:not([open]) {
+  display: grid;
+  place-items: center;
+}
+
+[data-ahead] > .gl-sheet-panel {
+  min-height: 320px;
+}
+
+[data-ahead] > .gl-dialog-card {
+  min-height: 150px;
+}
+
+[data-ahead] > .gl-modal-card {
+  min-height: 320px;
+}
+
+.gl-sheet::backdrop,
+.gl-dialog::backdrop {
+  background: none;
+}
+
+.gl-sheet-scrim,
+.gl-dialog-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--gl-scrim, rgb(0 0 0 / 0.2));
+  opacity: 0;
+}
+
+/* As iOS 26's, the panel floats a little in from the window's edges,
+   narrow, its corners rounded all the way round. It's glass like any other
+   (see .gl-glass), frosted further so what it holds reads over anything. */
+.gl-sheet-panel.gl-glass {
+  --gl-blur: 16px;
+  /* How far in from the window's edges it floats: as an iPad's sheet in a
+     wide window, and a phone's in a narrow one. */
+  --gl-sheet-gap: 8px;
+  position: absolute;
+  right: 0;
+  /* Clear of a phone's home indicator, where there is one. */
+  bottom: max(var(--gl-sheet-inset, var(--gl-sheet-gap)), env(safe-area-inset-bottom, 0px));
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--gl-sheet-inset, var(--gl-sheet-gap)), var(--gl-sheet-width, 580px));
+  max-height: calc(100% - 2 * var(--gl-sheet-inset, var(--gl-sheet-gap)) - 18px);
+  margin: 0 auto;
+  border-radius: var(--gl-sheet-radius, 36px);
+  box-shadow:
+    inset 0 0 0 0.5px var(--gl-edge),
+    0 12px 40px var(--gl-shadow);
+  touch-action: none;
+  will-change: transform;
+}
+
+@media (min-width: 700px) {
+  .gl-sheet-panel.gl-glass {
+    --gl-sheet-gap: 20px;
+  }
+}
+
+/* Full width, as vaul's drawer: it spans the window's bottom edge, and
+   hangs a tail below it, so springing a little past its rest shows no gap
+   under it. What it holds keeps to a column (see .gl-sheet-body). */
+.gl-sheet-panel.gl-glass[data-full-width] {
+  --gl-sheet-tail: 96px;
+  bottom: calc(-1 * var(--gl-sheet-tail));
+  width: auto;
+  max-height: calc(100% - 24px + var(--gl-sheet-tail));
+  margin: 0;
+  padding-bottom: calc(var(--gl-sheet-tail) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--gl-sheet-radius, 28px);
+}
+
+.gl-sheet-panel.gl-glass[data-rim] {
+  box-shadow: 0 12px 40px var(--gl-shadow);
+}
+
+.gl-sheet-panel[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gl-sheet-handle {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  order: -2;
+  width: 36px;
+  height: 5px;
+  margin: 6px auto 0;
+  border-radius: 2.5px;
+  background: var(--gl-track);
+}
+
+/* A bar along its top, as a pointer wants: its name in the middle, a
+   button to close it in a corner and what's done with it in the other, as
+   an iPadOS sheet's. First in the panel though after what it holds in the
+   page, so focus goes to that first. */
+.gl-sheet-bar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  /* Its name is in the middle while what's in the corners leaves it room,
+     and gives way to them, cut short, when they don't. */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  order: -1;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 6px 10px 0;
+  column-gap: 10px;
+}
+
+.gl-sheet-bar > * {
+  grid-row: 1;
+}
+
+.gl-sheet-handle + .gl-sheet-bar,
+.gl-sheet-scroll + .gl-sheet-bar {
+  margin-top: -5px;
+}
+
+/* Whatever a page makes of its headings, this one keeps to the bar. */
+.gl-sheet-bar .gl-sheet-title {
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: inherit;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* A control for a title, such as a segmented control, keeps its own type
+   and isn't clipped as a line of text is. */
+.gl-sheet-bar .gl-sheet-title:has(> :is(.gl-glass, .gl-segmented)) {
+  overflow: visible;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+.gl-sheet-close,
+.gl-sheet-action {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.gl-sheet-close[data-side="near"],
+.gl-sheet-bar:has(> .gl-sheet-action) > .gl-sheet-close {
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* What it holds scrolls only once the sheet is at its tallest; below that
+   a drag over it raises the sheet. */
+/* With heights to move between, the grabber is a button: wider to the
+   touch than it looks, and first in the panel though last in the page. */
+button.gl-sheet-handle {
+  position: relative;
+  /* Over the bar under it, which would take its presses. */
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.gl-sheet-handle::after {
+  position: absolute;
+  inset: -8px -40px -10px;
+  content: "";
+}
+
+button.gl-sheet-handle:focus-visible {
+  outline: none;
+}
+
+/* Its grabber and its bar lie over what it holds, which scrolls under
+   them and softens there (see .gl-scroll): `--gl-sheet-over` is how much
+   of its top they take. */
+.gl-sheet-panel:has(> .gl-sheet-handle) {
+  --gl-sheet-over: 11px;
+}
+
+.gl-sheet-panel:has(> .gl-sheet-bar) {
+  --gl-sheet-over: 52px;
+}
+
+.gl-sheet-panel:has(> .gl-sheet-handle):has(> .gl-sheet-bar) {
+  --gl-sheet-over: 58px;
+}
+
+.gl-sheet-scroll.gl-scroll {
+  --gl-edge-top-size: calc(var(--gl-sheet-over, 0px) + 16px);
+  flex: 1;
+  margin-top: calc(-1 * var(--gl-sheet-over, 0px));
+}
+
+/* Under its bar what it holds softens down to the bar's foot and no further. */
+.gl-sheet-panel:has(> .gl-sheet-bar) > .gl-sheet-scroll.gl-scroll {
+  --gl-edge-top-size: var(--gl-sheet-over);
+}
+
+.gl-sheet-body {
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  /* A panel that spans a wide window keeps what it holds to a column. */
+  max-width: var(--gl-sheet-width, 580px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: calc(16px + var(--gl-sheet-over, 0px)) 20px 20px;
+  scroll-padding-top: var(--gl-sheet-over, 0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.gl-sheet-panel[data-top] .gl-sheet-body {
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+/* The dialog's card sits in the middle of the window, as a macOS alert:
+   narrow, its title and what it says over a row of buttons that share its
+   width. */
+.gl-dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.gl-dialog-card.gl-glass {
+  --gl-blur: 16px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100% - 32px, var(--gl-dialog-width, 300px));
+  max-height: calc(100% - 32px);
+  padding: 20px 16px 16px;
+  border-radius: var(--gl-dialog-radius, 26px);
+  overflow: auto;
+  box-shadow:
+    inset 0 0 0 0.5px var(--gl-edge),
+    0 16px 48px var(--gl-shadow);
+  font-size: 13px;
+  line-height: 1.3;
+  will-change: transform, opacity;
+}
+
+.gl-dialog-card.gl-glass[data-rim] {
+  box-shadow: 0 16px 48px var(--gl-shadow);
+}
+
+/* Opened over another dialog or modal, its glass would only show that one's
+   through it. It takes a surface, and dims what's under it further. */
+.gl-dialog[data-over] > .gl-dialog-card.gl-glass {
+  --gl-glass: var(--gl-surface);
+  --gl-blur: 30px;
+}
+
+.gl-dialog[data-over] > .gl-dialog-scrim {
+  background: var(--gl-scrim-over, rgb(0 0 0 / 0.36));
+}
+
+/* Named twice over, so a page's own rules for headings and paragraphs
+   don't restyle them. */
+.gl-dialog-card .gl-dialog-title {
+  margin: 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.gl-dialog-card .gl-dialog-description {
+  margin: 8px 4px 0;
+  padding: 0;
+  color: var(--gl-foreground);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.gl-dialog-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gl-dialog-actions > * {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Its buttons are of its glass (see Glass on glass), but an alert's glass is
+   clear, and that faint layer is lost over whatever shows through it: they
+   look like holes in the card. They take a fuller one, as the buttons of a
+   macOS alert are filled. A filled button keeps its own colour. */
+.gl-dialog-actions > .gl-button.gl-glass[data-within]:not([data-variant="filled"]) {
+  --gl-glass: var(--gl-dialog-action);
+  --gl-glass-active: var(--gl-dialog-action-active);
+}
+
+/* Three or more don't fit side by side: they stack, as macOS stacks them. */
+.gl-dialog-actions:has(> :nth-child(3)) {
+  flex-direction: column;
+}
+
+.gl-dialog-actions:has(> :nth-child(3)) > * {
+  flex: none;
+}
+
+/* A modal is a dialog's card grown to hold a form: a bar across its top
+   as a sheet's, what it holds scrolling under it, its buttons at the
+   trailing end of its bottom edge. */
+.gl-modal-card.gl-dialog-card.gl-glass {
+  width: min(100% - 32px, var(--gl-modal-width, 520px));
+  max-height: min(100% - 64px, var(--gl-modal-height, 100%));
+  padding: 0;
+  --gl-glass: var(--gl-surface);
+  --gl-blur: 30px;
+  border-radius: var(--gl-modal-radius, 16px);
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.gl-modal-scroll {
+  flex: 1;
+}
+
+.gl-modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Its bar lies over what it holds, which scrolls under it and softens
+   there (see .gl-scroll). */
+.gl-modal-bar.gl-sheet-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  /* A Mac's sheet: a bar 48 deep, its name in the type of what's under it, bold. */
+  min-height: 48px;
+  padding: 0 10px;
+}
+
+/* Its name is at the bar's near end, in line with what it holds, as on a
+   Mac's panels; a sheet's is in the middle, as on an iPad. A control for a
+   title, such as a segmented control, stays in the middle. */
+.gl-modal-bar.gl-sheet-bar:not(:has(> .gl-sheet-title > :is(.gl-glass, .gl-segmented))) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.gl-modal-bar .gl-sheet-title:not(:has(> :is(.gl-glass, .gl-segmented))) {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: start;
+}
+
+.gl-modal-card:has(> .gl-modal-bar) .gl-modal-scroll {
+  --gl-edge-top-size: 48px;
+}
+
+.gl-modal-card:has(> .gl-modal-bar) .gl-modal-body {
+  padding-top: 68px;
+  scroll-padding-top: 68px;
+}
+
+.gl-modal-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+
+/* What scrolls under what lies over its top softens there (see
+   ScrollEdges), down as far as `--gl-edge-top-size`.
+
+   It's blurred and faded more the nearer the top it is, and by nothing at
+   the foot of what lies over it, with no line where it ends, as macOS and
+   iOS draw it. Under a bar that's down the bar's depth.
+
+   Fading makes this a backdrop of its own, so it only fades while there's
+   something to scroll: glass held inside is of the glass around it the rest
+   of the time. */
+.gl-scroll {
+  --gl-edge-top: 0;
+  --gl-edge-top-size: 24px;
+  --gl-edge-bottom: 0;
+  --gl-edge-bottom-size: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.gl-scroll[data-soften="filter"] {
+  --gl-edge-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--gl-edge-top-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--gl-edge-top-size)),
+    #000 var(--gl-edge-top-size)
+  );
+  -webkit-mask-image: var(--gl-edge-fade);
+  mask-image: var(--gl-edge-fade);
+}
+
+/* Under what lies over its foot it fades the same way, turned over. */
+.gl-scroll[data-soften="filter"][data-foot] {
+  --gl-edge-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--gl-edge-top-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--gl-edge-top-size)),
+    #000 var(--gl-edge-top-size),
+    #000 calc(100% - var(--gl-edge-bottom-size)),
+    rgb(0 0 0 / 0.8) calc(100% - 0.85 * var(--gl-edge-bottom-size)),
+    rgb(0 0 0 / 0.5) calc(100% - 0.6 * var(--gl-edge-bottom-size)),
+    rgb(0 0 0 / 0.4) 100%
+  );
+}
+
+/* Glass held inside is filled over the fill of the glass around it. While
+   this fades, that fill is out of its reach, so its own stands in for both. */
+.gl-scroll {
+  --gl-scroll-around: var(--gl-glass);
+}
+
+@supports (color: rgb(from red r g b / calc(alpha * 2))) {
+  .gl-scroll[data-soften="filter"] > :not(.gl-scroll-edge) {
+    --gl-glass: rgb(from var(--gl-scroll-around) r g b / calc(alpha * (2 - alpha)));
+  }
+}
+
+/* Where the browser blurs a backdrop all the way down to the page (WebKit),
+   the blur is of the backdrop, in layers one over the other. Elsewhere the
+   blur is of what scrolls itself, and none of them is drawn. */
+.gl-scroll-edge {
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+  height: var(--gl-edge-top-size);
+  pointer-events: none;
+}
+
+.gl-scroll[data-soften="backdrop"][data-under] > .gl-scroll-edge:not([data-foot]),
+.gl-scroll[data-soften="backdrop"][data-over] > .gl-scroll-edge[data-foot] {
+  display: block;
+}
+
+.gl-scroll-edge[data-foot] {
+  inset: auto 0 0;
+  height: var(--gl-edge-bottom-size);
+}
+
+/* A sheet doesn't clip what it holds round its corners, so there the layers
+   take its corners themselves. */
+.gl-sheet-scroll {
+  border-radius: inherit;
+}
+
+.gl-sheet-scroll > .gl-scroll-edge {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+/* Each layer ends sooner than the one before, so the blur lessens down to
+   none. With no bar nothing fades: a wash of the glass around it stands in
+   for that. */
+.gl-scroll-edge > i {
+  --gl-edge-blur: 2px;
+  --gl-edge-end: 100%;
+  --gl-edge-mask: linear-gradient(to bottom, #000 calc(var(--gl-edge-end) - 40%), transparent var(--gl-edge-end));
+  position: absolute;
+  inset: 0;
+  opacity: var(--gl-edge-top);
+  -webkit-backdrop-filter: blur(var(--gl-edge-blur));
+  backdrop-filter: blur(var(--gl-edge-blur));
+  -webkit-mask-image: var(--gl-edge-mask);
+  mask-image: var(--gl-edge-mask);
+}
+
+.gl-scroll-edge[data-foot] > i {
+  --gl-edge-mask: linear-gradient(to top, #000 calc(var(--gl-edge-end) - 40%), transparent var(--gl-edge-end));
+  opacity: var(--gl-edge-bottom);
+}
+
+.gl-scroll-edge:not([data-bar], [data-foot])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: calc(0.7 * var(--gl-edge-top));
+  background: linear-gradient(to bottom, var(--gl-scroll-around), transparent 90%);
+}
+
+.gl-scroll-edge > i:nth-child(2) {
+  --gl-edge-blur: 4px;
+  --gl-edge-end: 92%;
+}
+
+.gl-scroll-edge > i:nth-child(3) {
+  --gl-edge-blur: 6px;
+  --gl-edge-end: 82%;
+}
+
+.gl-scroll-edge > i:nth-child(4) {
+  --gl-edge-blur: 10px;
+  --gl-edge-end: 70%;
+}
+
+/* Under a bar what scrolls is faded itself, which WebKit lets glass inside
+   it see through, and there's no wash. */
+.gl-scroll[data-soften="backdrop"]:has(> .gl-scroll-edge[data-bar]) > :first-child {
+  --gl-edge-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--gl-edge-top-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--gl-edge-top-size)),
+    #000 var(--gl-edge-top-size)
+  );
+  -webkit-mask-image: var(--gl-edge-fade);
+  mask-image: var(--gl-edge-fade);
+}
+
+.gl-scroll[data-soften="backdrop"][data-foot] > :first-child {
+  --gl-edge-fade: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--gl-edge-bottom-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--gl-edge-bottom-size)),
+    #000 var(--gl-edge-bottom-size)
+  );
+  -webkit-mask-image: var(--gl-edge-fade);
+  mask-image: var(--gl-edge-fade);
+}
+
+.gl-scroll[data-soften="backdrop"][data-foot]:has(> .gl-scroll-edge[data-bar]) > :first-child {
+  --gl-edge-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--gl-edge-top-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--gl-edge-top-size)),
+    #000 var(--gl-edge-top-size),
+    #000 calc(100% - var(--gl-edge-bottom-size)),
+    rgb(0 0 0 / 0.8) calc(100% - 0.85 * var(--gl-edge-bottom-size)),
+    rgb(0 0 0 / 0.5) calc(100% - 0.6 * var(--gl-edge-bottom-size)),
+    rgb(0 0 0 / 0.4) 100%
+  );
+}
+
+/* The view's own scroller would run up under what lies over it and soften
+   with what scrolls, so it's hidden, and another stands in for it that
+   starts where the softening ends (see ScrollEdges). */
+.gl-scroll[data-soften] > :first-child {
+  scrollbar-width: none;
+}
+
+.gl-scroll[data-soften] > :first-child::-webkit-scrollbar {
+  display: none;
+}
+
+.gl-scroller {
+  position: absolute;
+  inset-block: var(--gl-edge-top-size) var(--gl-edge-bottom-size);
+  inset-inline-end: 0;
+  display: none;
+  min-width: 0;
+  overflow: hidden scroll;
+  overscroll-behavior: contain;
+  outline: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gl-scroller::-webkit-scrollbar,
+.gl-scroll-view::-webkit-scrollbar,
+.gl-scroll-area::-webkit-scrollbar,
+.gl-combobox-list::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.gl-scroll[data-soften] > .gl-scroller {
+  display: block;
+}
+
+.gl-scroller > i {
+  display: block;
+  width: 1px;
+}
+
+/* Where scrollers take room of their own, the view keeps clear of it. */
+.gl-scroll[data-soften] > :first-child {
+  margin-inline-end: var(--gl-scroll-gutter, 0px);
+}
+
+/* A view that scrolls under a bar of the window's (see ScrollArea). */
+.gl-scroll-area {
+  flex: 1;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gl-scroll-view {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gl-scroll-area[data-bar] > .gl-scroll-view {
+  padding-top: var(--gl-edge-top-size);
+  scroll-padding-top: var(--gl-edge-top-size);
+}
+
+.gl-scroll-area[data-foot] > .gl-scroll-view {
+  padding-bottom: var(--gl-edge-bottom-size);
+  scroll-padding-bottom: var(--gl-edge-bottom-size);
+}
+
+/* A sidebar is a column of glass that floats beside a window's content, as
+   on macOS and iPadOS: rows 30px high under small headings, the open one on
+   a rounded fill. Its wrapper lays it out beside the content, and is what a
+   page sizes: as tall as the window unless it's told otherwise. */
+.gl-sidebar-wrapper {
+  --gl-sidebar-inset: 8px;
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+}
+
+.gl-sidebar-inset {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* As in Weather and Music on macOS 26, the panel floats over the content,
+   which runs on under it and keeps its own edge clear of the panel; the
+   panel slides off the leading edge while the content takes the room back.
+   Timings are traced from Weather: closing drops away fast and settles
+   (330 ms), opening eases out on a critically damped spring (450 ms). */
+@property --gl-sidebar-trigger-room {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.gl-sidebar-wrapper,
+.gl-sidebar {
+  --gl-sidebar-open: 450ms cubic-bezier(0.25, 0.8, 0.3, 1);
+  --gl-sidebar-close: 330ms cubic-bezier(0.15, 0.75, 0.25, 1);
+  --gl-sidebar-ease: var(--gl-sidebar-open);
+  --gl-sidebar-room: calc(var(--gl-sidebar-width, 240px) + var(--gl-sidebar-inset, 0px));
+}
+
+.gl-sidebar {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: calc(var(--gl-sidebar-room) + 4px);
+  margin-inline-end: -4px;
+  padding: var(--gl-sidebar-inset, 0px);
+  padding-inline-end: 4px;
+  overflow: clip;
+  transition:
+    width var(--gl-sidebar-ease),
+    padding var(--gl-sidebar-ease);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .gl-sidebar-wrapper,
+  .gl-sidebar {
+    --gl-sidebar-open: 450ms
+      linear(0, 0.066, 0.203, 0.356, 0.497, 0.617, 0.714, 0.789, 0.847, 0.89, 0.922, 0.945, 0.962, 0.974, 0.982, 0.988, 0.992, 0.995, 0.998, 0.999, 1);
+    --gl-sidebar-close: 330ms
+      linear(0, 0.148, 0.267, 0.385, 0.481, 0.578, 0.652, 0.726, 0.778, 0.83, 0.867, 0.896, 0.919, 0.941, 0.956, 0.967, 0.978, 0.985, 0.993, 1);
+  }
+}
+
+.gl-sidebar[data-state="collapsed"] {
+  --gl-sidebar-ease: var(--gl-sidebar-close);
+}
+
+/* Down to its icons it keeps that much room, and opens to the whole of it. */
+.gl-sidebar-wrapper:has(> .gl-sidebar[data-state="collapsed"][data-collapsible="icon"]),
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"] {
+  --gl-sidebar-room: calc(var(--gl-sidebar-width-icon, 50px) + var(--gl-sidebar-inset, 0px));
+}
+
+.gl-sidebar[data-side="end"] {
+  justify-content: flex-start;
+  margin-inline: -4px 0;
+  padding-inline: 4px var(--gl-sidebar-inset, 0px);
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"] {
+  width: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"] {
+  width: calc(var(--gl-sidebar-width-icon, 50px) + var(--gl-sidebar-inset, 0px) + 4px);
+}
+
+/* In a provider: over the content, which keeps clear of it. */
+.gl-sidebar-wrapper > .gl-sidebar:not([data-mobile]) {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 10;
+  width: calc(var(--gl-sidebar-width, 240px) + var(--gl-sidebar-inset, 0px) + 24px);
+  margin: 0;
+  padding: var(--gl-sidebar-inset, 0px);
+  padding-inline-end: 24px;
+  justify-content: flex-start;
+  pointer-events: none;
+  transition: none;
+}
+
+.gl-sidebar-wrapper > .gl-sidebar[data-side="end"]:not([data-mobile]) {
+  inset-inline: auto 0;
+  justify-content: flex-end;
+  padding-inline: 24px var(--gl-sidebar-inset, 0px);
+}
+
+.gl-sidebar-wrapper > .gl-sidebar:not([data-mobile]) > .gl-sidebar-panel {
+  pointer-events: auto;
+}
+
+.gl-sidebar-wrapper > .gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]) > .gl-sidebar-panel {
+  translate: calc(-100% - var(--gl-sidebar-inset, 0px) - 1px) 0;
+}
+
+.gl-sidebar-wrapper > .gl-sidebar[data-side="end"][data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]) > .gl-sidebar-panel,
+.gl-sidebar-wrapper > .gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]):dir(rtl) > .gl-sidebar-panel {
+  translate: calc(100% + var(--gl-sidebar-inset, 0px) + 1px) 0;
+}
+
+.gl-sidebar-wrapper > .gl-sidebar[data-side="end"][data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]):dir(rtl) > .gl-sidebar-panel {
+  translate: calc(-100% - var(--gl-sidebar-inset, 0px) - 1px) 0;
+}
+
+/* Before Chrome 120 and Safari 16.4 there's no :dir(), and a rule that names it is
+   dropped whole: there, the dir attribute stands in for it, here and below. */
+@supports not selector(:dir(rtl)) {
+  .gl-sidebar-wrapper > .gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]):is([dir="rtl"], [dir="rtl"] *) > .gl-sidebar-panel {
+    translate: calc(100% + var(--gl-sidebar-inset, 0px) + 1px) 0;
+  }
+
+  .gl-sidebar-wrapper > .gl-sidebar[data-side="end"][data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]):is([dir="rtl"], [dir="rtl"] *) > .gl-sidebar-panel {
+    translate: calc(-100% - var(--gl-sidebar-inset, 0px) - 1px) 0;
+  }
+}
+
+/* A trigger written in the sidebar is the window's own, and lies outside the
+   panel: it rides the panel's top corner as that slides away, and stops at the
+   content's corner once it gets there, so it's never gone and never jumps. */
+@property --gl-sidebar-gone {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.gl-sidebar-bar {
+  --gl-sidebar-gone: 0;
+  --gl-sidebar-span: var(--gl-sidebar-width, 240px);
+  --gl-sidebar-slide: calc(var(--gl-sidebar-span) + var(--gl-sidebar-inset, 0px) + 1px);
+  --gl-sidebar-trigger-at: max(
+    var(--gl-sidebar-trigger-offset, calc(var(--gl-sidebar-inset, 0px) + 8px)),
+    calc(var(--gl-sidebar-inset, 0px) + var(--gl-sidebar-span) - 44px - var(--gl-sidebar-gone) * var(--gl-sidebar-slide))
+  );
+  position: absolute;
+  z-index: 1;
+  inset-block: calc(var(--gl-sidebar-inset, 0px) + 8px);
+  inset-inline-start: var(--gl-sidebar-trigger-at);
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  transition: --gl-sidebar-gone var(--gl-sidebar-ease);
+}
+
+.gl-sidebar[data-side="end"] > .gl-sidebar-bar {
+  inset-inline: auto var(--gl-sidebar-trigger-at);
+}
+
+.gl-sidebar[data-mobile] > .gl-sidebar-bar {
+  --gl-sidebar-span: min(var(--gl-sidebar-width-mobile, 280px), 100% - 2 * var(--gl-sidebar-inset, 0px));
+  --gl-sidebar-slide: calc(var(--gl-sidebar-span) + var(--gl-sidebar-inset, 0px));
+}
+
+.gl-sidebar[data-state="collapsed"]:is([data-collapsible="offcanvas"], [data-mobile]) > .gl-sidebar-bar {
+  --gl-sidebar-gone: 1;
+}
+
+/* Down to its icons the panel keeps it, in the middle of the rail. */
+.gl-sidebar[data-collapsible="icon"]:not([data-mobile]) > .gl-sidebar-bar {
+  transition: inset var(--gl-sidebar-ease);
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"]:not([data-mobile]) > .gl-sidebar-bar {
+  inset-inline-start: calc(var(--gl-sidebar-inset, 0px) + (var(--gl-sidebar-width-icon, 50px) - 36px) / 2);
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"][data-side="end"]:not([data-mobile]) > .gl-sidebar-bar {
+  inset-inline: auto calc(var(--gl-sidebar-inset, 0px) + (var(--gl-sidebar-width-icon, 50px) - 36px) / 2);
+}
+
+/* Down a page that scrolls under the panel, it stays in the panel's corner. */
+.gl-sidebar-bar > .gl-sidebar-trigger {
+  position: sticky;
+  top: calc(var(--gl-sidebar-inset, 0px) + 8px);
+  width: 36px;
+  height: 36px;
+  pointer-events: auto;
+}
+
+/* It answers the pointer as a toolbar's button does: a little darker, at
+   once, and darker again while pressed. */
+.gl-sidebar-trigger.gl-button {
+  transition: none;
+}
+
+.gl-sidebar-trigger.gl-button:is(:active, [data-pressed]) {
+  background-color: var(--gl-glass);
+  background-image: linear-gradient(var(--gl-selection), var(--gl-selection)), var(--gl-rim, none);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-sidebar-trigger.gl-button:hover:not(:active, [data-pressed]) {
+    background-color: var(--gl-glass);
+    background-image: linear-gradient(var(--gl-hover), var(--gl-hover)), var(--gl-rim, none);
+  }
+}
+
+/* The room the trigger takes in the row it's written in. */
+.gl-sidebar-trigger-slot {
+  flex: none;
+  align-self: flex-end;
+  width: 34px;
+  height: 34px;
+}
+
+/* What the content's leading edge keeps clear for it once the panel's gone:
+   whatever the panel's own room no longer covers. So what's padded by it
+   comes away with the content's edge and stops beside the trigger, as a
+   window's toolbar does beside its buttons on macOS, rather than easing
+   there on its own. --gl-sidebar-away runs from 0 to 1 on the timing of the
+   content's edge. (On the wrapper: WebKit drops the content's border
+   transition if another runs on the same element.) Neither it nor the
+   edge worked out from it is handed down: what changes on every frame of
+   the slide would have everything in the wrapper styled again on each,
+   where the room for the trigger changes only over the slide's last 44px. */
+@property --gl-sidebar-away {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --gl-sidebar-edge {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.gl-sidebar-wrapper {
+  --gl-sidebar-away: 0;
+  --gl-sidebar-trigger-room: 0px;
+  transition: --gl-sidebar-away var(--gl-sidebar-open);
+}
+
+.gl-sidebar-wrapper:has(> .gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile])) {
+  --gl-sidebar-away: 1;
+  transition: --gl-sidebar-away var(--gl-sidebar-close);
+}
+
+.gl-sidebar-wrapper:has(> .gl-sidebar[data-trigger][data-collapsible="offcanvas"]:not([data-mobile])) {
+  --gl-sidebar-trigger-room: max(0px, 44px - var(--gl-sidebar-room) * (1 - var(--gl-sidebar-away)));
+}
+
+/* The content's edge is a border, which is drawn on whole pixels of the
+   screen, and never thinner than one: so is this, or what it pads would
+   shiver while it waits beside the trigger. */
+@supports (width: round(down, 1.5px, 1px)) {
+  .gl-sidebar-wrapper:has(> .gl-sidebar[data-trigger][data-collapsible="offcanvas"]:not([data-mobile])) {
+    --gl-sidebar-pixel: 1px;
+    --gl-sidebar-edge: calc(var(--gl-sidebar-room) * (1 - var(--gl-sidebar-away)));
+    --gl-sidebar-trigger-room: max(
+      0px,
+      44px - max(round(down, var(--gl-sidebar-edge), var(--gl-sidebar-pixel)), min(var(--gl-sidebar-pixel), var(--gl-sidebar-edge) * 1000))
+    );
+  }
+
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+    .gl-sidebar-wrapper:has(> .gl-sidebar[data-trigger][data-collapsible="offcanvas"]:not([data-mobile])) {
+      --gl-sidebar-pixel: 0.5px;
+    }
+  }
+}
+
+/* Over the content it takes none of its room, so the content stays put. */
+.gl-sidebar-wrapper:has(> .gl-sidebar[data-trigger][data-mobile]) {
+  --gl-sidebar-trigger-room: 44px;
+}
+
+/* The content's own background runs under the panel: the room it keeps
+   clear is a transparent border, which leaves its padding to the page. */
+.gl-sidebar-wrapper > .gl-sidebar-inset {
+  border: 0 solid transparent;
+  transition: border-width var(--gl-sidebar-ease);
+}
+
+/* Crossing the breakpoint as the window is resized, nothing slides. */
+.gl-sidebar-wrapper[data-resizing],
+.gl-sidebar-wrapper[data-resizing] > .gl-sidebar,
+.gl-sidebar-wrapper[data-resizing] > .gl-sidebar > *,
+.gl-sidebar-wrapper[data-resizing] > .gl-sidebar-inset,
+.gl-sidebar-wrapper[data-resizing] .gl-sidebar-trigger > svg {
+  transition: none !important;
+  animation: none !important;
+}
+
+.gl-sidebar-wrapper:has(> .gl-sidebar[data-state="collapsed"]) > .gl-sidebar-inset {
+  --gl-sidebar-ease: var(--gl-sidebar-close);
+}
+
+.gl-sidebar-wrapper:has(> .gl-sidebar:not([data-mobile], [data-side="end"])) > .gl-sidebar-inset {
+  border-inline-start-width: var(--gl-sidebar-room);
+}
+
+.gl-sidebar-wrapper:has(> .gl-sidebar[data-side="end"]:not([data-mobile])) > .gl-sidebar-inset {
+  border-inline-end-width: var(--gl-sidebar-room);
+}
+
+.gl-sidebar-wrapper:has(> .gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile])) > .gl-sidebar-inset {
+  border-inline-width: 0;
+}
+
+/* It stays in view down a page that scrolls under it. Its glass is a shade
+   darker than the window's, as a macOS sidebar's is: greyer than a white
+   window, and dimmer than a dark one. */
+.gl-sidebar-panel.gl-glass {
+  --gl-blur: 16px;
+  background-color: var(--gl-sidebar-glass);
+  position: sticky;
+  top: var(--gl-sidebar-inset, 0px);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--gl-sidebar-width, 240px);
+  max-height: calc(100svh - 2 * var(--gl-sidebar-inset, 0px));
+  border-radius: var(--gl-sidebar-radius, 16px);
+  color: var(--gl-foreground);
+  font-size: 13px;
+  line-height: 1.25;
+  outline: none;
+  transition:
+    width var(--gl-sidebar-ease),
+    translate var(--gl-sidebar-ease),
+    visibility 0s;
+}
+
+.gl-sidebar-wrapper > .gl-sidebar > .gl-sidebar-panel.gl-glass {
+  align-self: flex-start;
+  height: 100%;
+}
+
+/* Out of reach of the keyboard and of assistive technology once it's gone. */
+.gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"] .gl-sidebar-panel {
+  visibility: hidden;
+  transition-delay: 0s, 0s, 330ms;
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"] .gl-sidebar-panel {
+  width: var(--gl-sidebar-width-icon, 50px);
+}
+
+/* Where there's no room beside the content it lies over it, with the content
+   dimmed behind it, and slides in from the edge. Closed, it keeps its size,
+   for the panel to slide out of. */
+.gl-sidebar[data-mobile],
+.gl-sidebar[data-mobile][data-state="collapsed"][data-collapsible] {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  justify-content: flex-start;
+  width: auto;
+  margin: 0;
+  padding: var(--gl-sidebar-inset, 0px);
+  pointer-events: none;
+  transition: none;
+}
+
+.gl-sidebar[data-mobile][data-side="end"],
+.gl-sidebar[data-mobile][data-state="collapsed"][data-collapsible][data-side="end"] {
+  justify-content: flex-end;
+}
+
+.gl-sidebar[data-mobile] .gl-sidebar-panel.gl-glass {
+  width: min(var(--gl-sidebar-width-mobile, 280px), 100%);
+  pointer-events: auto;
+  transition:
+    translate var(--gl-sidebar-ease),
+    visibility 0s;
+}
+
+.gl-sidebar[data-mobile][data-state="collapsed"] .gl-sidebar-panel.gl-glass {
+  translate: calc(-100% - var(--gl-sidebar-inset, 0px)) 0;
+  transition-delay: 0s, 350ms;
+}
+
+.gl-sidebar[data-mobile][data-state="collapsed"][data-side="end"] .gl-sidebar-panel.gl-glass,
+.gl-sidebar[data-mobile][data-state="collapsed"]:dir(rtl) .gl-sidebar-panel.gl-glass {
+  translate: calc(100% + var(--gl-sidebar-inset, 0px)) 0;
+}
+
+.gl-sidebar[data-mobile][data-state="collapsed"][data-side="end"]:dir(rtl) .gl-sidebar-panel.gl-glass {
+  translate: calc(-100% - var(--gl-sidebar-inset, 0px)) 0;
+}
+
+@supports not selector(:dir(rtl)) {
+  .gl-sidebar[data-mobile][data-state="collapsed"]:is([dir="rtl"], [dir="rtl"] *) .gl-sidebar-panel.gl-glass {
+    translate: calc(100% + var(--gl-sidebar-inset, 0px)) 0;
+  }
+
+  .gl-sidebar[data-mobile][data-state="collapsed"][data-side="end"]:is([dir="rtl"], [dir="rtl"] *) .gl-sidebar-panel.gl-glass {
+    translate: calc(-100% - var(--gl-sidebar-inset, 0px)) 0;
+  }
+}
+
+.gl-sidebar-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.2);
+  pointer-events: auto;
+  transition: opacity 300ms var(--gl-ease);
+}
+
+.gl-sidebar[data-state="collapsed"] .gl-sidebar-scrim {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gl-sidebar-header,
+.gl-sidebar-footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.gl-sidebar-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 10px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gl-sidebar-content::-webkit-scrollbar,
+.gl-sidebar-panel > .gl-scroll-area > .gl-scroller::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.gl-sidebar-header + .gl-sidebar-content {
+  padding-top: 0;
+}
+
+/* With a ScrollArea round its content that's given the header's depth as its
+   bar, the header lies over the list, as a window's toolbar does over what
+   scrolls under it: the rows start below it and soften as they pass up
+   behind it. The area scrolls, so the content inside it doesn't. */
+.gl-sidebar-panel:has(> .gl-scroll-area[data-bar]) > .gl-sidebar-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+/* Given the footer's depth as its foot, the footer lies over the list's end the same way. */
+.gl-sidebar-panel:has(> .gl-scroll-area[data-foot]) > .gl-sidebar-footer {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+}
+
+.gl-sidebar-panel > .gl-scroll-area > .gl-scroll-view > .gl-sidebar-content {
+  flex: none;
+  overflow: visible;
+}
+
+.gl-sidebar-panel > .gl-scroll-area[data-bar] > .gl-scroll-view > .gl-sidebar-content {
+  padding-top: 0;
+}
+
+/* The panel doesn't clip what it holds round its corners either (see the sheet's, above). */
+.gl-sidebar-panel > .gl-scroll-area {
+  border-radius: inherit;
+}
+
+.gl-sidebar-panel > .gl-scroll-area > .gl-scroll-edge {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.gl-sidebar-panel > .gl-scroll-area > .gl-scroll-edge[data-foot] {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* WebKit fills a backdrop drawn inside glass that has a backdrop of its own
+   with that glass's tint once more, which would darken the header while rows
+   are under it. So where the blur is in layers of its own (WebKit), the
+   panel's glass is a layer under what it holds, not the panel itself. */
+.gl-sidebar-panel.gl-glass:has(> .gl-scroll-area[data-soften="backdrop"]) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;
+  background-image: none;
+}
+
+.gl-sidebar-panel.gl-glass:has(> .gl-scroll-area[data-soften="backdrop"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--gl-sidebar-glass);
+  background-image: var(--gl-rim, none);
+  background-size: 100% 100%;
+  -webkit-backdrop-filter: blur(var(--gl-blur, 6px)) var(--gl-filter, var(--gl-finish));
+  backdrop-filter: blur(var(--gl-blur, 6px)) var(--gl-filter, var(--gl-finish));
+  pointer-events: none;
+}
+
+.gl-sidebar-panel > .gl-scroll-area > .gl-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Their edges draw in with the panel going down to its icons. */
+.gl-sidebar[data-collapsible="icon"] :is(.gl-sidebar-header, .gl-sidebar-footer, .gl-sidebar-content) {
+  transition: padding var(--gl-sidebar-ease);
+}
+
+.gl-sidebar-separator {
+  flex: none;
+  height: 1px;
+  margin: 0 10px;
+  border: 0;
+  background: var(--gl-separator);
+}
+
+.gl-sidebar-group {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gl-sidebar-group-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--gl-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    height var(--gl-sidebar-ease),
+    opacity 200ms var(--gl-ease);
+}
+
+.gl-sidebar-group-label > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* What shows and hides rows: pointing along the row with them hidden, and
+   down with them shown. */
+.gl-sidebar-chevron {
+  flex: none;
+  transition:
+    rotate 250ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 150ms var(--gl-ease);
+}
+
+.gl-sidebar-chevron:dir(rtl) {
+  scale: -1 1;
+}
+
+@supports not selector(:dir(rtl)) {
+  .gl-sidebar-chevron:is([dir="rtl"], [dir="rtl"] *) {
+    scale: -1 1;
+  }
+}
+
+[aria-expanded="true"] > .gl-sidebar-chevron {
+  rotate: 90deg;
+}
+
+[aria-expanded="true"] > .gl-sidebar-chevron:dir(rtl) {
+  rotate: -90deg;
+}
+
+@supports not selector(:dir(rtl)) {
+  [aria-expanded="true"] > .gl-sidebar-chevron:is([dir="rtl"], [dir="rtl"] *) {
+    rotate: -90deg;
+  }
+}
+
+/* A group's chevron shows with the pointer or the keyboard on its heading,
+   as Finder's does; and always while its rows are hidden, or where there's
+   no pointer to bring it out. */
+@media (hover: hover) and (pointer: fine) {
+  .gl-sidebar-group-label[aria-expanded="true"]:not(:hover, :focus-visible) > .gl-sidebar-chevron {
+    opacity: 0;
+  }
+}
+
+.gl-sidebar-group-action,
+.gl-sidebar-menu-action,
+.gl-sidebar-menu-disclosure {
+  position: absolute;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--gl-muted);
+  font: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gl-sidebar-group-action {
+  top: 1px;
+}
+
+.gl-sidebar-menu-action,
+.gl-sidebar-menu-disclosure {
+  top: 4px;
+}
+
+.gl-sidebar-group:has(> .gl-sidebar-group-action) > .gl-sidebar-group-label {
+  padding-inline-end: 30px;
+}
+
+.gl-sidebar-group-action > svg,
+.gl-sidebar-menu-action > svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-sidebar-group-action:hover,
+  .gl-sidebar-menu-action:hover,
+  .gl-sidebar-menu-disclosure:hover,
+  button.gl-sidebar-group-label:hover {
+    color: var(--gl-foreground);
+  }
+
+  .gl-sidebar-group-action:hover,
+  .gl-sidebar-menu-action:hover,
+  .gl-sidebar-menu-disclosure:hover {
+    background: var(--gl-highlight);
+  }
+
+  .gl-sidebar-menu-action[data-hover] {
+    opacity: 0;
+  }
+
+  .gl-sidebar-menu-item:hover > .gl-sidebar-menu-action[data-hover],
+  .gl-sidebar-menu-item:focus-within > .gl-sidebar-menu-action[data-hover],
+  .gl-sidebar-menu-action[data-hover][aria-expanded="true"] {
+    opacity: 1;
+  }
+}
+
+/* Rows close by their height. Named twice over, as the lists are below. */
+.gl-sidebar-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 350ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 250ms var(--gl-ease),
+    visibility 0s;
+}
+
+.gl-sidebar-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gl-sidebar-collapse[data-gl-collapsed] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 350ms;
+}
+
+/* Named twice over, so a page's own rules for lists don't indent, space or
+   mark its rows. */
+.gl-sidebar-panel .gl-sidebar-menu,
+.gl-sidebar-panel .gl-sidebar-menu-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gl-sidebar-panel .gl-sidebar-menu-item,
+.gl-sidebar-panel .gl-sidebar-menu-sub-item {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gl-sidebar-panel .gl-sidebar-menu-sub {
+  padding: 2px 0 0;
+  padding-inline-start: 26px;
+}
+
+.gl-sidebar-menu-button,
+.gl-sidebar-menu-sub-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    width var(--gl-sidebar-ease),
+    padding var(--gl-sidebar-ease);
+}
+
+.gl-sidebar-menu-button[data-size="sm"],
+.gl-sidebar-menu-sub-button {
+  min-height: 24px;
+  padding-block: 2px;
+  font-size: 12px;
+}
+
+.gl-sidebar-menu-button[data-size="lg"] {
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+/* An icon keeps its size and takes the accent colour, as a macOS sidebar's
+   does; the label after it gives way. */
+.gl-sidebar-menu-button > svg,
+.gl-sidebar-menu-button > img,
+.gl-sidebar-menu-sub-button > svg,
+.gl-sidebar-menu-sub-button > img {
+  flex: none;
+}
+
+.gl-sidebar-menu-button > svg,
+.gl-sidebar-menu-sub-button > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gl-sidebar-icon, var(--gl-fill));
+}
+
+.gl-sidebar-menu-button > span:last-child,
+.gl-sidebar-menu-sub-button > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Room at a row's far end for what lies over it there. */
+.gl-sidebar-menu-item:has(> .gl-sidebar-menu-action, > .gl-sidebar-menu-disclosure) > .gl-sidebar-menu-button {
+  padding-inline-end: 30px;
+}
+
+.gl-sidebar-menu-item:has(> .gl-sidebar-menu-badge) > .gl-sidebar-menu-button {
+  padding-inline-end: 38px;
+}
+
+.gl-sidebar-menu-item:has(> .gl-sidebar-menu-badge):has(> .gl-sidebar-menu-action, > .gl-sidebar-menu-disclosure)
+  > .gl-sidebar-menu-button {
+  padding-inline-end: 62px;
+}
+
+.gl-sidebar-menu-item:has(> .gl-sidebar-menu-action, > .gl-sidebar-menu-disclosure) > .gl-sidebar-menu-badge {
+  inset-inline-end: 32px;
+}
+
+.gl-sidebar-menu-badge {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  color: var(--gl-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-sidebar-menu-button:hover,
+  .gl-sidebar-menu-sub-button:hover {
+    background: var(--gl-highlight);
+  }
+}
+
+.gl-sidebar-menu-button[data-active],
+.gl-sidebar-menu-sub-button[data-active] {
+  background: var(--gl-sidebar-selection, var(--gl-selection));
+  color: var(--gl-sidebar-selection-foreground, inherit);
+}
+
+.gl-sidebar-menu-button[data-active] > svg,
+.gl-sidebar-menu-sub-button[data-active] > svg {
+  color: var(--gl-sidebar-selection-foreground, var(--gl-sidebar-icon, var(--gl-fill)));
+}
+
+.gl-sidebar-menu-button[data-active] ~ .gl-sidebar-menu-badge,
+.gl-sidebar-menu-button[data-active] ~ .gl-sidebar-menu-disclosure {
+  color: var(--gl-sidebar-selection-foreground, var(--gl-muted));
+}
+
+.gl-sidebar-menu-button:focus-visible,
+.gl-sidebar-menu-sub-button:focus-visible,
+.gl-sidebar-group-label:focus-visible,
+.gl-sidebar-group-action:focus-visible,
+.gl-sidebar-menu-action:focus-visible,
+.gl-sidebar-menu-disclosure:focus-visible {
+  outline: none;
+}
+
+/* Down to its icons: each row is as wide as its icon, with its label cut off
+   rather than taken away, so it still has its name; headings, counts and the
+   rows under rows are put away. */
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"] :is(.gl-sidebar-header, .gl-sidebar-footer, .gl-sidebar-content) {
+  padding-inline: 8px;
+  overflow-x: hidden;
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"] .gl-sidebar-menu-button {
+  width: 34px;
+  padding-inline: 8px;
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"] .gl-sidebar-menu-button[data-size="lg"] {
+  padding-inline: 1px;
+}
+
+/* A heading keeps its line, so the icons under it stay where they are. */
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"] .gl-sidebar-group-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gl-sidebar[data-state="collapsed"][data-collapsible="icon"]
+  :is(.gl-sidebar-group-action, .gl-sidebar-menu-action, .gl-sidebar-menu-badge, .gl-sidebar-menu-disclosure, .gl-sidebar-menu-sub) {
+  display: none;
+}
+
+/* The label of a row that's down to its icon, beside it. */
+.gl-sidebar-tooltip.gl-glass {
+  --gl-blur: 12px;
+  position: fixed;
+  z-index: 60;
+  translate: 0 -50%;
+  padding: 5px 10px;
+  border-radius: 9px;
+  color: var(--gl-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: gl-sidebar-tip 150ms var(--gl-ease);
+}
+
+@keyframes gl-sidebar-tip {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-sidebar,
+  .gl-sidebar-wrapper > .gl-sidebar-inset,
+  .gl-sidebar-bar,
+  .gl-sidebar-panel.gl-glass,
+  .gl-sidebar[data-mobile] .gl-sidebar-panel.gl-glass,
+  .gl-sidebar-collapse,
+  .gl-sidebar-group-label,
+  .gl-sidebar-menu-button,
+  .gl-sidebar-chevron {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .gl-sidebar-wrapper,
+  .gl-sidebar-wrapper:has(> .gl-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile])) {
+    transition-duration: 0s;
+  }
+}
+
+/* A toolbar's buttons gather into groups, each a capsule of glass 36px
+   high, as macOS floats them over a window's content. */
+.gl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  color: var(--gl-foreground);
+  font-size: var(--gl-toolbar-font, 13px);
+  --gl-toolbar-height: 36px;
+  --gl-toolbar-item-height: 28px;
+  --gl-toolbar-font: 13px;
+}
+
+.gl-toolbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Hide native scrollbars and ugly browser focus outlines across all glisse controls. */
+:is(.gl-toolbar, .gl-sidebar, .gl-context-menu-card),
+:is(.gl-toolbar, .gl-sidebar, .gl-context-menu-card) * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+:is(.gl-toolbar, .gl-sidebar, .gl-context-menu-card)::-webkit-scrollbar,
+:is(.gl-toolbar, .gl-sidebar, .gl-context-menu-card) *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+:is(.gl-toolbar, .gl-sidebar, .gl-context-menu-card, .gl-button) :is(button, a, [tabindex], [role="button"], [role="menuitem"]),
+:is(.gl-button, .gl-toolbar-item, .gl-menu-item) {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is(.gl-toolbar, .gl-sidebar, .gl-context-menu-card, .gl-button) :is(button, a, [tabindex], [role="button"], [role="menuitem"]):is(:focus, :focus-visible),
+:is(.gl-button, .gl-toolbar-item, .gl-menu-item):is(:focus, :focus-visible) {
+  outline: none;
+}
+
+.gl-toolbar[data-size="sm"] {
+  --gl-toolbar-height: 30px;
+  --gl-toolbar-item-height: 24px;
+  --gl-toolbar-font: 12px;
+}
+
+.gl-toolbar[data-size="lg"] {
+  --gl-toolbar-height: 44px;
+  --gl-toolbar-item-height: 34px;
+  --gl-toolbar-font: 14px;
+}
+
+.gl-toolbar-spacer {
+  flex: 1;
+}
+
+.gl-toolbar-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* A window's title: 15px and semibold, 12px clear of the buttons before it,
+   as Finder sets it, over a smaller, quieter line. It gives way before the
+   buttons do. */
+.gl-toolbar-slot:has(> .gl-toolbar-title) {
+  flex: 0 1 auto;
+}
+
+.gl-toolbar-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline: 4px;
+  line-height: 1.2;
+}
+
+.gl-toolbar-title-text,
+.gl-toolbar-subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gl-toolbar-title-text {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gl-toolbar-subtitle {
+  color: var(--gl-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.gl-toolbar-group.gl-glass {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--gl-toolbar-height, 36px);
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: calc(var(--gl-toolbar-height, 36px) / 2);
+  box-shadow:
+    inset 0 0 0 0.5px var(--gl-edge),
+    0 2px 8px var(--gl-drop);
+  touch-action: manipulation;
+  will-change: scale, translate;
+  --gl-blur: 6px;
+  --gl-saturate: 1.5;
+  --gl-gain: 1;
+  --gl-rim-shine: var(--gl-field-shine);
+  --gl-rim-lit: along;
+}
+
+/* A toolbar's buttons and the field beside them are one glass, the field's
+   (see Input), and one height, as on macOS. */
+.gl-toolbar-group.gl-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--gl-field-inner),
+    0 0 0 0.5px var(--gl-field-outline),
+    1.5px 0 0 -0.5px var(--gl-field-shade),
+    -1.5px 0 0 -0.5px var(--gl-field-shade),
+    0 1px 3px var(--gl-drop);
+}
+
+.gl-toolbar .gl-input {
+  height: 36px;
+  border-radius: 18px;
+}
+
+.gl-toolbar .gl-input-clear {
+  margin-inline-end: -12px;
+}
+
+.gl-toolbar-item {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--gl-toolbar-height, 36px);
+  height: var(--gl-toolbar-item-height, 28px);
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: calc(var(--gl-toolbar-item-height, 28px) / 2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gl-toolbar-item > svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* A button alone on its glass is the glass: it fills it, edge to edge. */
+.gl-toolbar-item:only-child {
+  height: var(--gl-toolbar-height, 36px);
+  margin-inline: -4px;
+  border-radius: calc(var(--gl-toolbar-height, 36px) / 2);
+}
+
+.gl-toolbar-item:only-child:not([aria-label]) {
+  padding-inline: 14px;
+}
+
+/* Under the pointer a button darkens a little, at once, as on macOS; one
+   that's on is darker, and darker again under the pointer. */
+.gl-toolbar-item[aria-pressed="true"],
+.gl-toolbar-item:is(:active, [data-pressed]):not(:disabled) {
+  background-color: var(--gl-selection);
+}
+
+.gl-toolbar[style*="--gl-toolbar-accent"] .gl-toolbar-item[aria-pressed="true"] {
+  background-color: color-mix(in srgb, var(--gl-toolbar-accent) 24%, transparent);
+  color: var(--gl-toolbar-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gl-toolbar-item:hover:not(:disabled) {
+    background-image: linear-gradient(var(--gl-hover), var(--gl-hover));
+  }
+}
+
+.gl-toolbar-item:disabled {
+  opacity: 0.35;
+}
+
+.gl-toolbar-item:focus-visible {
+  outline: none;
+}
+
+/* The small controls: a checkbox, radio buttons, a stepper, a pop-up button
+   and a progress bar, drawn as macOS draws them at the size of the rest. */
+.gl-checkbox,
+.gl-radio input {
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 0;
+  background: var(--gl-rail) center / 100% no-repeat;
+  /* Empty, it frosts what's behind it as a field does, and has a field's hairline:
+     over a picture it's of the glass beside it, not a faint square. */
+  -webkit-backdrop-filter: blur(8px) saturate(var(--gl-field-saturate));
+  backdrop-filter: blur(8px) saturate(var(--gl-field-saturate));
+  box-shadow:
+    inset 0 0 0 0.5px var(--gl-edge),
+    0 0 0 0.5px var(--gl-field-outline);
+  vertical-align: middle;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 120ms ease,
+    scale 120ms ease;
+}
+
+/* On glass they're a layer on it, as every control is (see Glass on glass). */
+.gl-glass :is(.gl-checkbox, .gl-radio input) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.gl-checkbox {
+  border-radius: 6px;
+}
+
+.gl-radio input {
+  border-radius: 50%;
+}
+
+.gl-checkbox:active:not(:disabled),
+.gl-radio input:active:not(:disabled) {
+  scale: 0.92;
+}
+
+.gl-checkbox:is(:checked, :indeterminate),
+.gl-radio input:checked {
+  background-color: var(--gl-fill);
+  box-shadow: none;
+}
+
+.gl-checkbox:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-7'/%3E%3C/svg%3E");
+}
+
+.gl-checkbox:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5.5 10h9'/%3E%3C/svg%3E");
+}
+
+.gl-radio input:checked {
+  background-image: radial-gradient(circle, white 0 3.5px, transparent 4px);
+}
+
+.gl-checkbox:disabled,
+.gl-radio[data-disabled] {
+  opacity: 0.4;
+}
+
+.gl-checkbox:focus-visible,
+.gl-radio input:focus-visible {
+  outline: none;
+}
+
+.gl-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--gl-foreground);
+  font-size: 14px;
+}
+
+.gl-radio-group[data-orientation="horizontal"] {
+  flex-direction: row;
+  gap: 16px;
+}
+
+.gl-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gl-stepper.gl-glass {
+  display: inline-flex;
+  align-items: center;
+  height: var(--gl-control-size, 32px);
+  border-radius: calc(var(--gl-control-size, 32px) / 2);
+  color: var(--gl-foreground);
+}
+
+.gl-stepper button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--gl-control-size, 32px) + 12px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A hairline between the two, as iOS draws it. */
+.gl-stepper button + button {
+  background: linear-gradient(var(--gl-separator), var(--gl-separator)) left center / 1px 16px no-repeat;
+}
+
+.gl-stepper button:is(:active, [data-pressed]):not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--gl-highlight);
+}
+
+.gl-stepper button:is(:disabled, [aria-disabled="true"]) {
+  color: var(--gl-muted);
+  cursor: default;
+}
+
+/* Said, not shown. */
+.gl-stepper-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gl-stepper button:focus-visible {
+  outline: none;
+}
+
+.gl-stepper svg,
+.gl-select svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A pop-up button is a field, of the field's glass (see Input), as a search
+   field, a segmented control and a toolbar's groups are: beside them it's the
+   same material, not a pane of the page's. */
+.gl-select.gl-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--gl-control-size, 40px);
+  border-radius: calc(var(--gl-control-size, 40px) / 2);
+  color: var(--gl-foreground);
+  transition: background-color 200ms ease;
+  --gl-glass: var(--gl-field-glass);
+  --gl-saturate: var(--gl-field-saturate);
+  --gl-gain: var(--gl-field-gain);
+  --gl-rim-shine: var(--gl-field-shine);
+  --gl-rim-lit: along;
+}
+
+.gl-select.gl-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--gl-field-inner),
+    0 0 0 0.5px var(--gl-field-outline),
+    1.5px 0 0 -0.5px var(--gl-field-shade),
+    -1.5px 0 0 -0.5px var(--gl-field-shade),
+    0 1px 3px var(--gl-drop);
+}
+
+.gl-select select {
+  height: 100%;
+  margin: 0;
+  padding: 0 36px 0 var(--gl-control-pad, 16px);
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--gl-control-font, 14px);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.gl-select svg {
+  position: absolute;
+  right: 12px;
+  color: var(--gl-muted);
+  pointer-events: none;
+}
+
+/* Tapped, a field whose text is under 16px has iOS zoom the page in on it,
+   and the page stays zoomed after. On iOS a field's text is 16px, near the
+   17 of its own fields. (Only iOS has -webkit-touch-callout.) */
+@supports (-webkit-touch-callout: none) {
+  .gl-input input,
+  .gl-select select {
+    font-size: max(16px, var(--gl-control-font, 14px));
+  }
+}
+
+.gl-select:has(select:focus-visible) {
+  outline: none;
+}
+
+.gl-select[data-disabled] {
+  opacity: 0.4;
+}
+
+.gl-progress {
+  width: 100%;
+  max-width: 360px;
+  height: var(--gl-progress-height, 6px);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--gl-rail);
+}
+
+.gl-progress[data-size="sm"] {
+  --gl-progress-height: 4px;
+}
+
+.gl-progress[data-size="md"] {
+  --gl-progress-height: 6px;
+}
+
+.gl-progress[data-size="lg"] {
+  --gl-progress-height: 10px;
+}
+
+.gl-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gl-progress-color, #007aff);
+  transform: translateX(calc((var(--gl-progress, 0) - 1) * 100%));
+  transition: transform 200ms var(--gl-ease);
+}
+
+.gl-progress:dir(rtl) .gl-progress-fill {
+  transform: translateX(calc((1 - var(--gl-progress, 0)) * 100%));
+}
+
+@supports not selector(:dir(rtl)) {
+  .gl-progress:is([dir="rtl"], [dir="rtl"] *) .gl-progress-fill {
+    transform: translateX(calc((1 - var(--gl-progress, 0)) * 100%));
+  }
+}
+
+.gl-progress[data-indeterminate] .gl-progress-fill {
+  width: 40%;
+  transform: none;
+  animation: gl-progress 1.4s ease-in-out infinite;
+}
+
+@keyframes gl-progress {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 250%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-progress[data-indeterminate] .gl-progress-fill {
+    width: 100%;
+    animation: gl-progress-pulse 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes gl-progress-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A Mac's spinner: eight spokes, each lit in turn and fading until its turn
+   comes round again, a turn of the ring every 0.8 s. */
+.gl-spinner {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--gl-spinner-size, 20px);
+  height: var(--gl-spinner-size, 20px);
+  color: var(--gl-spinner-color, #007aff);
+  vertical-align: middle;
+}
+
+.gl-button-spinner.gl-spinner {
+  color: currentColor;
+}
+
+.gl-spinner[data-size="sm"] {
+  --gl-spinner-size: 16px;
+}
+
+.gl-spinner[data-size="md"] {
+  --gl-spinner-size: 20px;
+}
+
+.gl-spinner[data-size="lg"] {
+  --gl-spinner-size: 32px;
+}
+
+.gl-spinner > span {
+  position: absolute;
+  top: 0;
+  left: 43.75%;
+  width: 12.5%;
+  height: 30%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.05;
+  transform-origin: 50% 166.667%;
+  animation: gl-spinner 0.8s linear infinite;
+}
+
+.gl-spinner > span:nth-child(1) {
+  animation-delay: -0.8s;
+}
+
+.gl-spinner > span:nth-child(2) {
+  transform: rotate(45deg);
+  animation-delay: -0.7s;
+}
+
+.gl-spinner > span:nth-child(3) {
+  transform: rotate(90deg);
+  animation-delay: -0.6s;
+}
+
+.gl-spinner > span:nth-child(4) {
+  transform: rotate(135deg);
+  animation-delay: -0.5s;
+}
+
+.gl-spinner > span:nth-child(5) {
+  transform: rotate(180deg);
+  animation-delay: -0.4s;
+}
+
+.gl-spinner > span:nth-child(6) {
+  transform: rotate(225deg);
+  animation-delay: -0.3s;
+}
+
+.gl-spinner > span:nth-child(7) {
+  transform: rotate(270deg);
+  animation-delay: -0.2s;
+}
+
+.gl-spinner > span:nth-child(8) {
+  transform: rotate(315deg);
+  animation-delay: -0.1s;
+}
+
+@keyframes gl-spinner {
+  0% {
+    opacity: 0.05;
+  }
+  12.5% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0.05;
+  }
+}
+
+/* Where colours are forced, as in Windows' high contrast, backgrounds are
+   taken away and with them the tick, the dot and the bar's fill: the box and
+   the buttons are the browser's own again, and the bar is drawn in the
+   system's colours. */
+@media (forced-colors: active) {
+  .gl-checkbox,
+  .gl-radio input {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background: none;
+    box-shadow: none;
+  }
+
+  .gl-progress {
+    border: 1px solid CanvasText;
+    forced-color-adjust: none;
+    background: Canvas;
+  }
+
+  /* The lit option is told from the rest by the system's own colours, and
+     the list from the page by an edge. */
+  .gl-combobox-card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .gl-combobox-option[data-active] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .gl-progress-fill {
+    background: Highlight;
+  }
+
+  /* A switch, a slider and a row of segments or tabs say what they're set to
+     with fills and shadows, which the system's colours would take away. They
+     keep their own, inside an edge of the system's. */
+  .gl-switch,
+  .gl-slider,
+  .gl-segmented,
+  .gl-tab-bar {
+    forced-color-adjust: none;
+  }
+
+  .gl-switch,
+  .gl-segmented,
+  .gl-tab-bar {
+    outline: 1px solid ButtonText;
+  }
+
+  .gl-switch:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  /* What's inside them is left as drawn too, so its focus ring is named here. */
+  .gl-tab:focus-visible,
+  .gl-slider:has(input:focus-visible) .gl-slider-thumb {
+    outline-color: Highlight;
+  }
+}
+
+/* Glass on glass */
+
+/* Glass on glass (see glassUnder) is a faint layer on the glass under it,
+   with its own rim and edge: that glass is what's behind it, not the page.
+   Last, and doubled, to come after each component's own glass and before a
+   page's. */
+.gl-glass.gl-glass[data-within] {
+  --gl-glass: var(--gl-within);
+  --gl-glass-active: var(--gl-within-active);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* A segmented control's track is that layer too, grey enough there for its thumb. */
+.gl-segmented > .gl-tab-bar-glass[data-within] {
+  background-image: var(--gl-rim, none);
+}

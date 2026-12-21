@@ -1,0 +1,171 @@
+.lg-sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lg-sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--lg-scrim);
+  opacity: 0;
+  pointer-events: auto;
+}
+
+/* Keep the live blur, material and specular rim in flight. Reapplying an
+   SVG displacement map across a full viewport for each pixel of travel
+   forces Chromium to rasterize the entire sheet at every frame. */
+.lg-sheet[data-in-motion],
+.lg-sheet[data-in-motion] [data-lg-refract] {
+  --lg-filter: initial;
+}
+
+/* Floating iOS 26 sheet: inset from the screen edges, deep corner radius. */
+.lg-sheet.lg-glass {
+  --lg-glass-fill: var(--lg-panel-fill);
+  --lg-glass-blur: 16px;
+  position: relative;
+  width: min(560px, calc(100% - 16px));
+  max-height: calc(100% - 64px);
+  margin-bottom: max(8px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-radius: var(--lg-sheet-corner);
+  color: var(--lg-fg);
+  font-family: var(--lg-font);
+  pointer-events: auto;
+  touch-action: pan-y;
+  outline: none;
+  transform: translateY(110%);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Layer order inside .lg-sheet:
+   1. ::before            — backdrop-filter blur (sees real page behind sheet)
+   2. .lg-sheet__surface  — real DOM ancestor holding --lg-glass-fill/--lg-host-tint
+                            so nested WebGL2 GlassLayer (surfaceColorOf & dom-snapshot)
+                            reads the sheet's actual light/dark colour instead of body
+   3. ::after             — specular rim with --lg-rim-opacity (never dims the fill)
+   4. grabber + content   — z-index: 1 inside .lg-sheet__surface */
+.lg-sheet.lg-glass--host::before {
+  background-image: none;
+}
+
+.lg-sheet > .lg-sheet__surface {
+  position: relative;
+  z-index: 0;
+  border-radius: inherit;
+  background-color: var(--lg-glass-fill, var(--lg-fill));
+  background-image: linear-gradient(var(--lg-host-tint, transparent), var(--lg-host-tint, transparent));
+  background-size: 100% 100%;
+  transition: background-color 260ms ease;
+}
+
+.lg-sheet--detents.lg-glass {
+  padding-bottom: 0;
+}
+
+.lg-sheet--detents > .lg-sheet__surface {
+  min-height: 100%;
+  padding-bottom: var(--lg-sheet-run);
+}
+
+.lg-sheet > .lg-sheet__surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lg-sheet.lg-glass::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--lg-rim, none);
+  background-size: 100% 100%;
+  opacity: var(--lg-rim-opacity, 1);
+  transition: none;
+}
+
+.lg-sheet.lg-glass[data-lg-opaque] > .lg-sheet__surface {
+  background: none;
+}
+
+.lg-sheet.lg-glass[data-lg-opaque]::after {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .lg-sheet.lg-glass > .lg-sheet__surface {
+    background: none;
+  }
+  .lg-sheet.lg-glass::after {
+    display: none;
+  }
+}
+
+/* With detents the sheet is full height and parks part-way down (medium);
+   its content only scrolls once it's fully raised, otherwise a drag
+   anywhere moves the sheet. */
+.lg-sheet--detents.lg-glass {
+  --lg-glass-fill: color-mix(in srgb, var(--lg-panel-fill), var(--lg-sheet-solid) calc(var(--lg-dock, 0) * 100%));
+  /* Edge to edge and running on past the bottom of the screen, so its lower
+     edge and corners never show, even when pulled up past full height. */
+  --lg-sheet-run: 160px;
+  width: min(640px, 100%);
+  height: calc(100% - 10px + var(--lg-sheet-run));
+  max-height: none;
+  margin-bottom: calc(-1 * var(--lg-sheet-run));
+  padding-bottom: var(--lg-sheet-run);
+  border-radius: var(--lg-sheet-corner) var(--lg-sheet-corner) 0 0;
+}
+
+.lg-sheet--detents:not([data-raised]) {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Once fully docked the solid sheet hides its entire backdrop. */
+.lg-sheet--detents.lg-glass--host[data-raised]:not([data-in-motion])::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.lg-sheet__grabber-zone {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 4px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.lg-sheet__grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--lg-fg-faint);
+}
+
+.lg-sheet.lg-glass::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.lg-sheet__content {
+  padding: 8px 24px 28px;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}

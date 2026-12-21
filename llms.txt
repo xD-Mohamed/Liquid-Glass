@@ -1,0 +1,93 @@
+# Liquid Glass for React (`@xd-mohamed/liquid-glass` v5.0.0)
+
+> Universal, cross-browser Liquid Glass UI library for React 17–19 and Next.js — one canonical `Glass*` component per UI type, powered by a shared WebGL2 optical engine with clean fallbacks for Safari, Firefox, and Android. MIT licensed.
+
+## Install & Import
+
+```bash
+npm install git+https://github.com/xD-Mohamed/Liquid-Glass.git
+```
+
+Import the single stylesheet ONCE at the app root (e.g. `app/layout.tsx` or `main.tsx`). Works with Next.js Turbopack, Vite, and Webpack — no Tailwind setup required:
+
+```tsx
+import '@xd-mohamed/liquid-glass/styles.css';
+```
+
+## Golden Rules for AI Assistants
+
+1. **Use ONE canonical `Glass*` import per UI type** from `@xd-mohamed/liquid-glass` (never invent `GlassWebGL*`, `bilal.*`, `glisse.*`, `GlassCombobox`, `GlassStepper`, `GlassRadioGroup`, or `GlassScrollArea` — they were removed in v5.0.0).
+2. **Never hardcode demo text or wrap WebGL2 `GlassCard` inside another WebGL2 `GlassCard`**.
+3. **Import `@xd-mohamed/liquid-glass/styles.css` once at the root**; do not add a global CSS reset that fights scoped kit layers.
+4. **Mark interactive files with `'use client';`** in Next.js App Router.
+5. **Theming**: set `data-theme="dark" | "light"` or `.dark` / `.light` on `<html>` or a layout wrapper.
+6. **Customize icons/labels/items via props**: every component accepts standard React children, custom SVG icons, controlled or uncontrolled values, and `className`/`style`.
+
+## Canonical Component Map (By UI Role)
+
+### Buttons & Actions
+- `GlassButton` — Clear or tinted WebGL2 glass button (`size="sm" | "md" | "lg" | "xl"`, `material="clear" | "tinted"`, `pull`, `icon`, `iconPosition`, `href`).
+- `GlassActionButton` — Async morphing droplet action button (`onAction`, `pendingLabel`, `successLabel`, `errorLabel`, `resetKey`, `resetAfter`, `sweep`).
+- `GlassButtonGroup` (`GlassButtonGroupItem`, `GlassButtonGroupSeparator`, `GlassButtonGroupText`) — Grouped glass toolbar buttons with `reveal` hover labels.
+- `GlassSlideToConfirm` — Draggable confirmation slider (`onConfirm`, `successLabel`, `resetAfter`, `fill`, `mirror`, `size`).
+
+### Navigation & Bars
+- `GlassTabBar` — Heavy liquid floating tab bar using `GlassLayer` + `GlassLens`, optional detached animated Search particle-orb droplet (`searchLabel`, `onSearch`, `searchActive`, `searchOrbColor`, `searchOrbState`), `size` (`'sm' | 'md' | 'lg'`), `activeColor`, `highlightColor`, `items` (scales cleanly to 7+ tabs), `value`/`onValueChange`, `mode` (`'both' | 'icon' | 'text' | { expanded, collapsed }`), `badge`, `collapseOnScroll`. Clamps horizontal canvas overhang to `0..100vw` and auto re-measures on resize/`visualViewport` (recommended `>= 16px` horizontal margin).
+- `GlassToolbar` & `GlassToolbarTitle` — Floating glass toolbar with grouped actions, title/subtitle, and `'spacer'`.
+- `GlassSidebar` (`GlassSidebarProvider`, `GlassSidebarTrigger`, `GlassSidebarContent`, `GlassSidebarHeader`, `GlassSidebarFooter`, `GlassSidebarGroup*`, `GlassSidebarMenu*`, `GlassSidebarInset`, `GlassSidebarSeparator`, `useGlassSidebar`) — Responsive collapsible sidebar (`Cmd/Ctrl+B`).
+
+### Tabs & Counters
+- `GlassTabs` — Sliding WebGL2 lens segmented tabs with pure neutral crystal glass lens (`options` with optional `disabled`, `value`, `onValueChange`, `size`, `orientation`, `accentColor` colors the active label/icon while keeping the lens neutral, `highlightClassName` optionally overrides the pill).
+- `GlassCounter` — Rolling digit drum counter (`value`, `locales`).
+- `GlassLens` — Low-level sliding pure neutral crystal lens primitive (`dispersion: 0`, `mirror: 0`, `caustic: 0`, zero surrounding-color bleed) for custom `role="radiogroup"` or `role="tablist"` hosts.
+
+### Form Controls
+- `GlassCheckbox` — Optical canvas checkbox (`shape="rounded" | "circle"`, `checked`, `onChange`, `label`, `color`, `size`, `className`, `fullWidth`).
+- `GlassSwitch` — Optical toggle switch whose knob lifts into a refracting lens (`checked`, `onChange`, `label`, `description`, `color`, `size`, `className`, `fullWidth`).
+- `GlassSlider` — Optical range slider with magnified lens thumb (`value`, `onChange`, `min`, `max`, `step`, `startIcon`, `endIcon`, `color`, `size`).
+- `GlassSelect` — Morphing glass select (`label`, `options`, `value`, `onValueChange`, `placeholder`).
+- `GlassInput` & `GlassInputError` — Validated glass text input (works with `@ui-sdk/react/field`, rounded keyboard-only `:focus-visible` ring on host, zero inner square outline, hidden duplicate native search cancel icon).
+- `GlassSearch` — Multi-layer command search with droplet chips (`layers`, `onAction`, `limit`, controlled `value`/`defaultValue`/`onValueChange`, controlled `layer`/`defaultLayer`/`onLayerChange`, `renderItem`, `onSubmit`, `hideResults`/`showResults`, `suggestions` with keyboard nav, `debounceMs`, `layersAfter={0}`, `dir="auto"` RTL/LTR).
+- `GlassComposer` — Multiline glass message composer (`onSend`, `leading`, `trailing`, `tools`, `attachments`, `lineLimit`).
+- `GlassIcon` & `iconNames` — Built-in stroke icon helper for controls.
+
+### Overlays & Menus
+- `GlassDialog` (`*Trigger`, `*Content`, `*Icon`, `*Title`, `*Description`, `*Footer`, `*Close`, `createDialogController`, `createAlertDialogController`, `createConfirm`).
+- `GlassPopover` (`*Trigger` supports `asChild`, `size`, `iconOnly`, `*Content`, `*Title`, `*Description`, `*Close`).
+- `GlassMenu` (`*Trigger` supports `asChild`, `size`, `iconOnly`, `*Content`, `*Item`, `*CheckboxItem`, `*RadioGroup`, `*RadioItem`, `*Group`, `*Label`, `*Shortcut`, `*Separator`, `*Sub*`).
+- `GlassDropdownMenu` (`*Trigger` supports `asChild`, `size`, `iconOnly`, `*Content`, `*Item`, `*Separator`).
+- `GlassContextMenu` — Right-click / long-press glass menu (`items`, `aria-label`).
+- `GlassSheet` — Draggable bottom sheet with detents (`open`, `onClose`, `detents`, `selection`, `onDetentChange`, `container`).
+- `GlassToaster`, `GlassToast*`, `createToaster`, `toast` — Stacking toast notifications (`success`, `info`, `warning`, `error`, `promise`).
+- `GlassAccordion` (`*List`, `*Item`, `*Trigger`, `*Content`, `*Previous`, `*Next`, `*Close`, `createAccordionController`).
+
+### Cards, Lists & Status
+- `GlassCard` — Live or static WebGL2 refracting card (`material="clear" | "tinted"`, `live`, `tint`, `blur`, `swell`).
+- `GlassBadge` — Animated translucent corner badge pill (`dotColor`, `speed`, `tint`).
+- `GlassSwipeList` — Swipe-to-dismiss rows with 5 exit animations (`'liquid' | 'particles' | 'slide' | 'scale' | 'fold'`).
+- `GlassThinkingOrbs` — Animated status orbs across 9 states (`'idle' | 'listening' | 'thinking' | 'planning' | 'searching' | 'connecting' | 'working' | 'solving' | 'writing'`).
+- `GlassProgress` — Determinate (`value`) or indeterminate progress bar.
+- `GlassSpinner` — Activity indicator (`size="sm" | "md" | "lg"`).
+
+### Media & Pickers
+- `GlassCarousel` (`*Slides`, `*Item`, `*Controls`, `*Indicators`, `*Play`, `*Previous`, `*Next`, `createCarouselController`).
+- `GlassDateReel` — Flickable multi-column glass date/time wheel (`controller`, `defaultValue`, `minuteStep`, `onValueChange`).
+
+### Primitives & Engine
+- `GlassLayer`, `GlassStyles`, `GlassSwap`, `GlassReveal`, `GlassPopup*`, `useGlassPopup`
+- `GlassEffect`, `GlassProvider`, `GlassEffectContainer`, `GlassEffectItem`, `GlassEffectUnion`, `GlassBackgroundExtension`, `useGlassMaterial`, `useGlassWindowActive`
+- `setGlassTempo`, `glassTempo`, `useGlassTempo`, `setGlassQuality`, `followGlass`, `lightGlass`, `whenSettled`, `getGlassEngine`
+- `sweepPage`, `gatherPage`, `leanPage`, `useRefraction`, `usePress`, `createSpring`, `SPRINGS`, `haptic`
+
+## Stress Resilience, Sizing & Color Customization
+
+Every component supports consistent sizing (`size?: 'sm' | 'md' | 'lg'`), custom accent colors (`accentColor` / `activeColor` / `color`, bold blue `#007aff` / `#0055ff` defaults), and bounded overflow safety:
+- Horizontal bars (`GlassTabBar`, `GlassTabs`, `GlassButtonGroup`, `GlassToolbar`) scale cleanly with 7–15+ items and long labels using truncation or smooth hidden horizontal scrolling.
+- Popups & menus (`GlassSelect`, `GlassMenu`, `GlassDropdownMenu`, `GlassPopover`, `GlassContextMenu`, `GlassSearch`, `GlassSidebar`) cap `max-height` with smooth internal scrolling, zero native scrollbars, and viewport clamping.
+- Lists, inputs, and sheets (`GlassSwipeList`, `GlassComposer`, `GlassSheet`, `GlassToaster`) bound height/scroll cleanly and handle rapid updates without leaks or drag conflicts.
+- **Strict CSP (`style-src 'self'`)**: Zero inline `<style>` tags in runtime JS; all kit styles ship in `dist/index.css` starting with `@layer ui-sdk, properties, theme, base, components, utilities;`, and `@ui-sdk` automatically adopts stylesheets via `adoptedStyleSheets` when no custom `<meta property="csp-nonce">` is provided.
+- **Dark-mode crystal balance**: Clear `GlassLayer` surfaces automatically use a softer graphite glass fill (`tint: 0.38`, `#1c1f26`) and muted neighbor `mirror` (`0.25x`) on dark backgrounds so bright nearby accents never neon-stain the outer rim around a dark core.
+
+## Full Guide
+
+See [docs/AI-GUIDE.md](docs/AI-GUIDE.md) for copy-paste TSX examples and full prop tables, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for MIT/Apache-2.0 attributions.

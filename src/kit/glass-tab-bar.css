@@ -1,0 +1,310 @@
+.glass-tab-bar {
+  --bar-height: 64px;
+  --bar-icon-size: 22px;
+  --bar-label-size: 11.5px;
+  --bar-color: #161d29;
+  --bar-fallback: 255 255 255;
+  --bar-active: #0055ff;
+  --bar-highlight: rgb(0 0 0 / 8%);
+  --bar-veil: rgb(255 255 255 / 0.85);
+  --bar-badge-bg: #ff3b30;
+  --bar-badge-fg: #ffffff;
+  --bar-shadow: 0 14px 32px rgba(0, 0, 0, 0.14), 0 22px 48px rgba(0, 0, 0, 0.1);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: min(100%, max(420px, calc(var(--bar-count, 3) * 96px + 84px)));
+  height: var(--bar-height);
+  border-radius: 999px;
+  color: var(--bar-color);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.glass-tab-bar[data-size='sm'] {
+  --bar-height: 52px;
+  --bar-icon-size: 18px;
+  --bar-label-size: 10.5px;
+}
+
+.glass-tab-bar[data-size='md'] {
+  --bar-height: 64px;
+  --bar-icon-size: 22px;
+  --bar-label-size: 11.5px;
+}
+
+.glass-tab-bar[data-size='lg'] {
+  --bar-height: 74px;
+  --bar-icon-size: 25px;
+  --bar-label-size: 12.5px;
+}
+
+.glass-tab-bar:not([data-inline]) {
+  position: fixed;
+  z-index: 50;
+  inset: auto 0 max(12px, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: min(calc(100% - 32px), max(420px, calc(var(--bar-count, 3) * 96px + 84px)));
+}
+
+.glass-tab-bar[data-narrow],
+.glass-tab-bar:not([data-mode='both']) {
+  --bar-height: 56px;
+}
+
+.glass-tab-bar[data-compact] {
+  --bar-height: 52px;
+}
+
+:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *) .glass-tab-bar:not([data-glass-tone='light']),
+.glass-tab-bar[data-glass-tone='dark'],
+[data-theme='dark'] .glass-tab-bar:not([data-glass-tone='light']),
+.dark .glass-tab-bar:not([data-glass-tone='light']) {
+  --bar-color: #f5f8ff;
+  --bar-fallback: 40 40 40;
+  --bar-active: #007aff;
+  --bar-highlight: rgb(255 255 255 / 16%);
+  --bar-veil: rgb(40 40 40 / 0.62);
+}
+
+:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *) .glass-tab-bar:not([data-glass-tone='light']) .bar-label,
+.glass-tab-bar[data-glass-tone='dark'] .bar-label,
+[data-theme='dark'] .glass-tab-bar:not([data-glass-tone='light']) .bar-label,
+.dark .glass-tab-bar:not([data-glass-tone='light']) .bar-label {
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.42);
+}
+
+:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *) .glass-tab-bar:not([data-glass-tone='light']) :is(.bar-icon, .bar-search) svg,
+.glass-tab-bar[data-glass-tone='dark'] :is(.bar-icon, .bar-search) svg,
+[data-theme='dark'] .glass-tab-bar:not([data-glass-tone='light']) :is(.bar-icon, .bar-search) svg,
+.dark .glass-tab-bar:not([data-glass-tone='light']) :is(.bar-icon, .bar-search) svg {
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.4));
+}
+
+:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *) .glass-tab-bar:not([data-glass-tone='light']) .bar-search .glass-thinking-particles,
+.glass-tab-bar[data-glass-tone='dark'] .bar-search .glass-thinking-particles,
+[data-theme='dark'] .glass-tab-bar:not([data-glass-tone='light']) .bar-search .glass-thinking-particles,
+.dark .glass-tab-bar:not([data-glass-tone='light']) .bar-search .glass-thinking-particles {
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 0.45));
+}
+
+.glass-tab-bar .bar-track::before,
+.glass-tab-bar .bar-search::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--bar-shadow);
+}
+
+.glass-tab-bar .bar-track {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: inherit;
+  touch-action: pan-y;
+}
+
+.glass-tab-bar button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-tab-bar .bar-item {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.glass-tab-bar button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.glass-tab-bar button:focus,
+.glass-tab-bar button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.glass-tab-bar [data-pointer-focus] .bar-item:focus-visible {
+  outline: none;
+}
+
+.glass-tab-bar .bar-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bar-highlight);
+  pointer-events: none;
+}
+
+.glass-tab-bar[data-glass-moving] .bar-highlight {
+  opacity: 0;
+}
+
+.glass-tab-bar .bar-search-highlight {
+  inset: 4px;
+  border-radius: 999px;
+}
+
+.glass-tab-bar button[aria-selected='true'],
+.glass-tab-bar button[aria-pressed='true'] {
+  color: var(--bar-active);
+}
+
+.glass-tab-bar[data-glass-traveling] button[aria-selected='true'] {
+  color: var(--bar-color);
+}
+
+.glass-tab-bar .bar-icon,
+.glass-tab-bar .bar-label {
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.glass-tab-bar .bar-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glass-tab-bar .bar-icon > svg {
+  width: var(--bar-icon-size);
+  height: var(--bar-icon-size);
+  stroke-width: 2.2;
+  flex: none;
+}
+
+.glass-tab-bar .bar-label {
+  max-width: 94%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.glass-tab-bar .bar-icon:empty {
+  display: none;
+}
+
+.glass-tab-bar .bar-icon:not(:empty) + .bar-label {
+  height: calc(var(--bar-label-size) + 3.5px);
+  font-size: var(--bar-label-size);
+  line-height: calc(var(--bar-label-size) + 3.5px);
+  font-weight: 700;
+}
+
+.glass-tab-bar[data-mode='icon'] .bar-icon:not(:empty) + .bar-label {
+  height: 0;
+  opacity: 0;
+}
+
+.glass-tab-bar .bar-badge {
+  position: absolute;
+  top: -5px;
+  right: -9px;
+  z-index: 21;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--bar-badge-bg);
+  color: var(--bar-badge-fg);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 28%);
+}
+
+.glass-tab-bar .bar-badge-inline {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+}
+
+.glass-tab-bar .bar-search {
+  width: var(--bar-height);
+  height: var(--bar-height);
+  min-width: var(--bar-height);
+  flex: 0 0 var(--bar-height);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  box-sizing: border-box;
+  margin-left: 0;
+}
+
+/* Gap matches GlassLayer's droplet separation (DROPLET_GAP = 0.25 × height). */
+.glass-tab-bar[data-split] .bar-search {
+  margin-left: calc(var(--bar-height) / 4);
+}
+
+.glass-tab-bar .bar-search .glass-thinking-orbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glass-tab-bar[data-narrow] .bar-search svg {
+  width: 22px;
+  height: 22px;
+}
+
+.glass-tab-bar .bar-search:active {
+  transform: scale(0.92);
+}
+
+.glass-tab-bar:not([data-glass-ready]):not([data-split]),
+.glass-tab-bar[data-split]:not([data-glass-ready]) > :is(.bar-track, .bar-search) {
+  background: rgb(var(--bar-fallback) / var(--bar-tint));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%), var(--bar-shadow);
+  -webkit-backdrop-filter: blur(var(--bar-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--bar-blur)) saturate(1.5);
+}
+
+:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *) .glass-tab-bar:not([data-glass-ready]):not([data-split]),
+:where([data-theme='dark'], [data-theme='dark'] *, .dark, .dark *) .glass-tab-bar[data-split]:not([data-glass-ready]) > :is(.bar-track, .bar-search) {
+  background: rgb(var(--bar-fallback) / var(--bar-tint-dark, var(--bar-tint)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-tab-bar {
+    transition: height 0.24s ease-out;
+  }
+  .glass-tab-bar .bar-search {
+    transition: margin-left 0.24s ease-out, transform 0.18s ease;
+  }
+  .glass-tab-bar .bar-icon + .bar-label {
+    transition: height 0.2s ease, opacity 0.15s ease;
+  }
+}

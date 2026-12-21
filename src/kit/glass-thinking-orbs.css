@@ -1,0 +1,44 @@
+.glass-thinking-orbs {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+.glass-thinking-particles {
+  flex: none;
+}
+
+.glass-thinking-pill {
+  gap: .6em;
+  padding: .38em 1.25em .38em .65em;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+    .glass-thinking-shimmer {
+      --base: color-mix(in srgb, currentColor 86%, transparent);
+      --light: color-mix(in srgb, currentColor 43%, white);
+      background: linear-gradient(108deg, var(--base) 38%, var(--light) 50%, var(--base) 62%) 100% 50% / 300% 100% no-repeat;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    [data-glass-tone="dark"] .glass-thinking-shimmer,
+    .dark .glass-thinking-pill:not([data-glass-tone]) .glass-thinking-shimmer {
+      --base: color-mix(in srgb, currentColor 58%, transparent);
+      --light: white;
+    }
+  }
+}
+
+.glass-thinking-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

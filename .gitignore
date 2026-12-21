@@ -1,0 +1,17 @@
+node_modules
+dist
+demo/dist
+.DS_Store
+.gemini
+Reference
+demo/out
+demo/.next
+demo/next-env.d.ts
+demo/tsconfig.tsbuildinfo
+.claude/
+.codegraph/
+.playwright-cli/
+
+# Raw screen recordings; the compressed versions live in demo/public/video
+demo/public/*.mov
+demo/public/video/*.mov

@@ -1,0 +1,345 @@
+.lg-track {
+  --lg-pad: 4px;
+  --lg-item-h: 54px;
+  --lg-item-w: 68px;
+  position: relative;
+  overflow: visible;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--lg-item-w), 1fr);
+  padding: var(--lg-pad);
+  border-radius: 999px;
+  font-family: var(--lg-font);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+}
+
+.lg-track__glass {
+  --lg-glass-fill: var(--lg-navigation-fill);
+  --lg-glass-blur: 3.5px;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lg-track[data-lifted] {
+  z-index: 10;
+  scale: var(--lg-carrier-scale, 1);
+}
+
+.lg-track[data-lifted] .lg-track__glass::after {
+  opacity: .25;
+  transition-duration: 120ms;
+}
+
+.lg-track__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--lg-item-h);
+  min-width: 0;
+  padding: 0 10px;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.lg-track__item[aria-selected='true'] {
+  color: var(--lg-track-active, var(--lg-accent));
+}
+
+/* Preview the tab beneath the dragged droplet using the original icon row. */
+.lg-track[data-previewing] .lg-track__item {
+  color: var(--lg-fg);
+}
+
+.lg-track[data-previewing] .lg-track__item[data-lg-preview] {
+  color: var(--lg-track-active, var(--lg-accent));
+}
+
+/* Let the tint travel through the icon row, including when two adjacent
+   icons are only partially covered. Neither the label nor the SVG moves. */
+@supports (color: color-mix(in srgb, blue, white)) {
+  .lg-track--tabbar[data-lifted][data-previewing] > .lg-track__item {
+    color: color-mix(in srgb, var(--lg-track-active, var(--lg-accent)) var(--lg-coverage, 0%), var(--lg-fg));
+  }
+}
+
+.lg-track__item {
+  position: relative;
+  z-index: 2;
+  outline: none;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--lg-fg);
+  cursor: pointer;
+  -webkit-touch-callout: none;
+}
+
+.lg-track[data-keyboard] .lg-track__item:focus-visible {
+  outline: none;
+}
+.lg-track[data-lifted] > .lg-track__item:focus-visible { outline: none; }
+
+.lg-track__lens,
+.lg-track__select {
+  position: absolute;
+  top: var(--lg-pad);
+  left: var(--lg-pad);
+  width: calc((100% - var(--lg-pad) * 2) / var(--lg-count));
+  height: calc(100% - var(--lg-pad) * 2);
+  border-radius: 999px;
+  pointer-events: none;
+  transform: translateX(calc(100% * var(--lg-index)));
+}
+
+/* Refract the intact carrier beneath the lens. Only the computed
+   specular edge sits above the sampled scene. */
+.lg-track__lens.lg-glass {
+  z-index: 1;
+  opacity: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 10px -3px rgb(0 0 0 / .19), 0 1px 2px rgb(0 0 0 / .08);
+  transition: none;
+}
+.lg-track--segmented[data-lifted] > .lg-track__item,
+.lg-track--tabbar[data-lifted] .lg-nav__ink {
+  filter: var(--lg-ink-filter, none);
+}
+.lg-track--tabbar[data-lifted] .lg-nav__detail { filter: var(--lg-detail-filter, none); }
+.lg-track--tabbar[data-lifted] [data-lg-ray] .lg-nav__ink { color: var(--lg-fg); }
+@media (forced-colors: active) {
+  .lg-track[data-lifted] :is(.lg-track__item,.lg-nav__ink,.lg-nav__detail) { filter: none; }
+}
+
+.lg-track[data-lifted] > .lg-track__lens.lg-glass {
+  -webkit-backdrop-filter: blur(.85px) saturate(1.2) contrast(.84);
+  backdrop-filter: var(--lg-filter, ) blur(.5px) saturate(1.2) contrast(.84) brightness(var(--lg-selection-lens-brightness));
+}
+
+.lg-track__lens.lg-glass::before {
+  opacity: 1;
+}
+.lg-track__lens.lg-glass:not([data-lg-rim],[data-lg-water])::before {
+  box-shadow: inset 0 0 0 .8px var(--lg-selection-lens-edge);
+}
+.lg-track[data-lifted] > .lg-track__lens[data-lg-water] {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lg-track__lens > .lg-water {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  visibility: hidden;
+  z-index: 0;
+}
+.lg-track__lens[data-lg-water] > .lg-water { visibility: visible; }
+.lg-track__lens[data-lg-water]::after { z-index: 1; }
+
+.lg-track__lens.lg-glass::after {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .lg-track[data-lifted] > .lg-track__lens.lg-glass {
+    background: Canvas;
+    outline: 1px solid CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* The resting selection pill: its own element, so it is always a true pill. */
+.lg-track__select {
+  z-index: 1;
+  background: var(--lg-track-selection);
+  background: color-mix(in srgb, var(--lg-track-selection) 70%, transparent);
+}
+
+.lg-track[data-lifted] > .lg-track__select {
+  opacity: 0;
+}
+
+/* Before hydration, anchor at the logical start. The measured spring takes
+   over from the physical left once the track is ready. */
+.lg-track:not([data-ready]) > .lg-track__select {
+  left: auto;
+  inset-inline-start: calc(var(--lg-pad) + (100% - var(--lg-pad) * 2) / var(--lg-count) * var(--lg-index));
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Tab bar                                                            */
+/* ------------------------------------------------------------------ */
+
+.lg-track--tabbar {
+  /* Room above the icon and below the label inside the selection pill. */
+  --lg-item-h: 54px;
+  --lg-navigation-fill: var(--lg-tab-fill, transparent);
+  --lg-selection-lens-edge: rgb(255 255 255 / 0.25);
+  --lg-selection-lens-brightness: 1;
+  --lg-track-selection: var(--lg-tab-selection);
+  padding-inline: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lg-track--tabbar > .lg-track__select {
+  background: var(--lg-track-selection);
+}
+.lg-track--tabbar > .lg-track__glass {
+  --lg-saturate: 1.3;
+  --lg-glass-shadow: 0 5px 18px rgb(0 0 0 / .14), 0 1px 3px rgb(0 0 0 / .08);
+  -webkit-backdrop-filter: blur(var(--lg-glass-blur)) saturate(var(--lg-saturate)) contrast(.8);
+  backdrop-filter: var(--lg-filter, ) blur(var(--lg-glass-blur)) saturate(var(--lg-saturate)) contrast(.8);
+}
+.lg-track--tabbar > .lg-track__glass::before { opacity: .39; }
+.lg-track--tabbar > .lg-track__lens::before { opacity: .58; }
+.lg-track .lg-track__lens[data-lg-water]::before,
+.lg-track .lg-track__lens[data-lg-water]::after { display: none; }
+.lg-track--tabbar[data-lg-backdrop="light"] {
+  --lg-fg: rgb(0 0 0 / .91);
+  --lg-track-selection: rgb(0 0 0 / .10);
+}
+.lg-track--tabbar[data-lg-backdrop="dark"] {
+  --lg-fg: rgb(255 255 255 / .98);
+  --lg-track-selection: rgb(0 0 0 / .38);
+}
+.lg-nav__ink, .lg-nav__detail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lg-nav__spacer { height: 26px; }
+.lg-nav__line { height: 11.55px; }
+.lg-nav__face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 4px;
+  pointer-events: none;
+}
+.lg-track[data-lifted] .lg-nav__face {
+  transform: translateY(var(--lg-ink-y, 0px)) scale(var(--lg-ink-zoom, 1));
+}
+.lg-track--tabbar .lg-track__item { padding-inline: 0; }
+
+.lg-track--tabbar .lg-nav__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+
+/* Filled icons follow the nearest slot while scrubbing. */
+.lg-nav__icons {
+  display: grid;
+}
+
+.lg-nav__icons > .lg-nav__icon {
+  grid-area: 1 / 1;
+}
+
+.lg-nav__icon--active,
+.lg-track:not([data-previewing]) .lg-track__item[aria-selected='true'] .lg-nav__icon--idle,
+.lg-track__item[data-lg-preview] .lg-nav__icon--idle {
+  visibility: hidden;
+}
+
+.lg-track:not([data-previewing]) .lg-track__item[aria-selected='true'] .lg-nav__icon--active,
+.lg-track__item[data-lg-preview] .lg-nav__icon--active {
+  visibility: visible;
+}
+
+/* Reveal the filled symbol as it enters the lens. The foreground filter
+   handles the curved tint boundary for both the symbol and its label. */
+.lg-track--tabbar[data-lifted] > [data-lg-edge] .lg-nav__icon--active {
+  visibility: visible;
+  color: var(--lg-track-active, var(--lg-accent));
+  clip-path: inset(0 max(0px, 50% - var(--lg-ink-end)) 0 max(0px, 50% + var(--lg-ink-start)));
+}
+.lg-track--tabbar[data-lifted] > [data-lg-edge] .lg-nav__icon--idle {
+  visibility: visible;
+  color: var(--lg-fg);
+  clip-path: inset(0 0 0 clamp(0px, 50% + var(--lg-ink-end), 100%));
+}
+.lg-track--tabbar[data-lifted] > [data-lg-edge="right"] .lg-nav__icon--idle {
+  clip-path: inset(0 clamp(0px, 50% - var(--lg-ink-start), 100%) 0 0);
+}
+
+.lg-track--tabbar .lg-nav__icon > :is(svg, .lg-symbol) {
+  width: 100%;
+  height: 100%;
+}
+
+.lg-track--tabbar .lg-nav__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10.5px;
+  line-height: 1.1;
+}
+.lg-track--tabbar.lg-track--labels-only .lg-nav__label { font-size: inherit; }
+
+.lg-track--tabbar.lg-track--icons-only .lg-nav__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.lg-track--tabbar.lg-track--labels-only {
+  --lg-item-h: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Segmented control                                                  */
+/* ------------------------------------------------------------------ */
+
+.lg-track--segmented {
+  --lg-pad: 4px;
+  --lg-item-h: 36px;
+  --lg-item-w: 64px;
+  --lg-track-selection: var(--lg-segment-selection);
+  --lg-track-active: var(--lg-fg);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.lg-track--segmented .lg-track__item {
+  flex-direction: row;
+  gap: 6px;
+  padding: 0 16px;
+}
+
+.lg-track--segmented .lg-track__item {
+  color: var(--lg-fg);
+}
+
+.lg-track--segmented .lg-nav__icon {
+  display: inline-flex;
+}
+
+.lg-track--sm.lg-track--segmented {
+  --lg-item-h: 28px;
+  --lg-pad: 3px;
+  font-size: 13px;
+}

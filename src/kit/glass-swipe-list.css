@@ -1,0 +1,160 @@
+.glass-swipe-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glass-swipe-row {
+  --glass-swipe-row-inset-y: 10px;
+  --glass-swipe-slide-duration: 220ms;
+  position: relative;
+  flex: none;
+  min-width: 0;
+  margin-block: calc(-1 * var(--glass-swipe-row-inset-y));
+}
+
+.glass-swipe-window {
+  padding: var(--glass-swipe-row-inset-y) 14px;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.glass-swipe-row[inert]:last-child {
+  /* Keep the spark canvas from extending a scrolled list as the final row shrinks. */
+  overflow: clip;
+  overflow-clip-margin: 32px;
+}
+
+.glass-swipe-track {
+  --glass-swipe-action-inset: 8px;
+  --glass-swipe-reveal: min(calc(var(--glass-swipe-actions-width) + 2 * var(--glass-swipe-action-inset)), max(0px, 100% - 56px));
+  display: flex;
+  gap: 8px;
+  direction: ltr;
+  transition: transform var(--glass-swipe-slide-duration) cubic-bezier(.2, .8, .25, 1);
+}
+
+.glass-swipe-row[data-open] .glass-swipe-track {
+  transform: translateX(calc(-1 * var(--glass-swipe-reveal)));
+}
+
+.glass-swipe-track[data-dragging] {
+  transition: none;
+  user-select: none;
+}
+
+.glass-swipe-card {
+  --glass-card-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 68px;
+  padding: 10px 12px 10px 16px;
+  box-sizing: border-box;
+  touch-action: pan-y pinch-zoom;
+}
+
+.glass-swipe-copy {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.glass-swipe-copy strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.glass-swipe-copy p {
+  margin: 0;
+  font-size: 13px;
+  opacity: .78;
+}
+
+.glass-swipe-leading,
+.glass-swipe-trailing {
+  flex: none;
+}
+
+.glass-swipe-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.glass-swipe-toggle:focus,
+.glass-swipe-toggle:focus-visible {
+  outline: none;
+}
+
+.glass-swipe-toggle:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.glass-swipe-actions {
+  display: flex;
+  flex: 0 0 max(0px, var(--glass-swipe-reveal) - 8px);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  box-sizing: border-box;
+  /* Horizontal scrolling also clips vertically. Let the shadow fade through
+     the row's spare space without changing the row height or swipe distance. */
+  margin-block: calc(-1 * var(--glass-swipe-row-inset-y));
+  padding: calc(var(--glass-swipe-action-inset) + var(--glass-swipe-row-inset-y)) var(--glass-swipe-action-inset);
+  overflow: auto hidden;
+  scroll-padding-inline: var(--glass-swipe-action-inset);
+  mask-image: linear-gradient(transparent, #000 var(--glass-swipe-row-inset-y), #000 calc(100% - var(--glass-swipe-row-inset-y)), transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--glass-swipe-row-inset-y), #000 calc(100% - var(--glass-swipe-row-inset-y)), transparent);
+  scrollbar-width: none;
+}
+
+.glass-swipe-row:not([data-open]) .glass-swipe-track:not([data-dragging]) > .glass-swipe-actions {
+  visibility: hidden;
+  transition: visibility 0s var(--glass-swipe-slide-duration);
+}
+
+.glass-swipe-actions::-webkit-scrollbar {
+  display: none;
+}
+
+.glass-swipe-actions > .glass-swipe-action {
+  flex: 1 0 52px;
+  min-width: 0;
+  min-height: 48px;
+  height: auto;
+  padding: 4px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.glass-swipe-action-tint:not([data-glass-ready]) {
+  background-color: color-mix(in srgb, var(--glass-tint, Canvas) var(--glass-swipe-action-tint), transparent);
+}
+
+.glass-swipe-actions > .glass-swipe-action:focus,
+.glass-swipe-actions > .glass-swipe-action:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-swipe-row {
+    --glass-swipe-slide-duration: 0ms;
+  }
+}
