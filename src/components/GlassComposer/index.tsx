@@ -46,7 +46,7 @@ const arrow = (
 
 /** A single glass surface. Only the underlying material resizes. The textarea,
  * selection, focus and button nodes survive every transition. */
-export const GlassComposer = React.forwardRef<HTMLTextAreaElement, GlassComposerProps>(
+export const GlassComposer = /* @__PURE__ */ React.forwardRef<HTMLTextAreaElement, GlassComposerProps>(
   function GlassComposer({
     value, defaultValue = '', onChange, onSend, onSendError, leading, trailing, tools, attachments,
     sendLabel = 'Send', sendIcon = arrow, lineLimit = 6, canSend, submitOnEnter, size = 'md', accentColor,

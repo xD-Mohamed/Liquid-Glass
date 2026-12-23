@@ -27,7 +27,7 @@ const defaults: Required<GlassMaterial> = {
   depth: 0.76, viscosity: 0.72, tintStrength: 0.36, frosting: 0,
   dispersion: 0, ior: 1.5, motion: 'interactive', opaque: false,
 };
-const Material = createContext(defaults);
+const Material = /* @__PURE__ */ createContext(defaults);
 
 /** Web counterpart to appearsActive. Subscribe once at the window or toolbar root. */
 export function useGlassWindowActive() {

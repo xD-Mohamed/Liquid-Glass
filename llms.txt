@@ -1,4 +1,4 @@
-# Liquid Glass for React (`@xd-mohamed/liquid-glass` v5.0.0)
+# Liquid Glass for React (`@xd-mohamed/liquid-glass` v5.1.0)
 
 > Universal, cross-browser Liquid Glass UI library for React 17–19 and Next.js — one canonical `Glass*` component per UI type, powered by a shared WebGL2 optical engine with clean fallbacks for Safari, Firefox, and Android. MIT licensed.
 
@@ -12,6 +12,8 @@ Import the single stylesheet ONCE at the app root (e.g. `app/layout.tsx` or `mai
 
 ```tsx
 import '@xd-mohamed/liquid-glass/styles.css';
+// Or, for kit + GlassSheet + GlassProgress/GlassSpinner without Sidebar/Toolbar/ContextMenu CSS:
+import '@xd-mohamed/liquid-glass/styles/kit.css';
 ```
 
 ## Golden Rules for AI Assistants

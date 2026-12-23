@@ -257,18 +257,57 @@ test('demo/out/Liquid-Glass.html has zero external HTTP(S) resource requests', (
   );
 });
 
-test('dist/index.mjs contains zero runtime <style href="liquid-glass*"> tags and src/kit has zero <style> JSX', () => {
-  const distMjs = readFileSync(join(ROOT, 'dist', 'index.mjs'), 'utf8');
-  const liquidStyleHrefs = distMjs.match(/href:\s*["']liquid-glass[^"']*["']/g) || [];
-  assert.deepEqual(liquidStyleHrefs, [], `Found runtime <style href="liquid-glass*"> in dist/index.mjs: ${liquidStyleHrefs.join(', ')}`);
-  const jsxStyleTags = distMjs.match(/jsx\w*\(\s*["']style["']/g) || [];
-  assert.deepEqual(jsxStyleTags, [], `Found runtime JSX <style> tag in dist/index.mjs: ${jsxStyleTags.join(', ')}`);
+test('dist ESM files contain zero runtime <style href="liquid-glass*"> tags and src/kit has zero <style> JSX', () => {
+  const distMjsFiles = walkFiles(join(ROOT, 'dist'), (p) => p.endsWith('.mjs'));
+  assert.ok(distMjsFiles.length > 10, 'dist must emit preserved ESM modules alongside dist/index.mjs');
+  for (const file of distMjsFiles) {
+    const code = readFileSync(file, 'utf8');
+    const liquidStyleHrefs = code.match(/href:\s*["']liquid-glass[^"']*["']/g) || [];
+    assert.deepEqual(liquidStyleHrefs, [], `Found runtime <style href="liquid-glass*"> in ${file}: ${liquidStyleHrefs.join(', ')}`);
+    const jsxStyleTags = code.match(/jsx\w*\(\s*["']style["']/g) || [];
+    assert.deepEqual(jsxStyleTags, [], `Found runtime JSX <style> tag in ${file}: ${jsxStyleTags.join(', ')}`);
+  }
 
   const kitFiles = walkFiles(join(ROOT, 'src', 'kit'), (p) => /\.(ts|tsx)$/.test(p));
   for (const file of kitFiles) {
     const content = readFileSync(file, 'utf8');
     assert.doesNotMatch(content, /<style\b/, `Found inline <style> tag in ${file}`);
   }
+});
+
+test('preserved-module ESM tree-shakes cleanly and dist/kit.css ships lightweight kit styles', async () => {
+  const { build } = await import('esbuild');
+  const distKitCssPath = join(ROOT, 'dist', 'kit.css');
+  assert.ok(existsSync(distKitCssPath), 'dist/kit.css must exist (run npm run build)');
+  const kitCss = readFileSync(distKitCssPath, 'utf8');
+  const fullCss = readFileSync(join(ROOT, 'dist', 'index.css'), 'utf8');
+  assert.match(
+    kitCss,
+    /^\s*(?:\/\*[\s\S]*?\*\/\s*)*@layer\s+ui-sdk,\s*properties,\s*theme,\s*base,\s*components,\s*utilities;/,
+    'dist/kit.css must declare @layer ui-sdk, properties, theme, base, components, utilities; first',
+  );
+  for (const token of ['.lg-sheet', '.bar-track', 'data-glass-host', '.gl-spinner', '.gl-progress']) {
+    assert.ok(kitCss.includes(token), `dist/kit.css missing ${token}`);
+  }
+  assert.ok(kitCss.length < fullCss.length, 'dist/kit.css must be lighter than dist/index.css');
+
+  const btnRes = await build({
+    stdin: { contents: 'import { GlassButton } from "./dist/index.mjs"; console.log(GlassButton);', resolveDir: ROOT, loader: 'js' },
+    bundle: true, minify: true, format: 'esm', write: false, metafile: true, external: ['react', 'react-dom'],
+  });
+  const btnOut = Object.values(btnRes.metafile.outputs)[0];
+  const btnInputs = Object.keys(btnOut.inputs).join('\n');
+  assert.ok(btnOut.bytes < 160 * 1024, `GlassButton bundle too large: ${(btnOut.bytes / 1024).toFixed(1)} KB`);
+  for (const excluded of ['glass-carousel', 'glass-dialog', 'glass-popup', 'glass-search', 'GlassSheet', 'GlassComposer', 'glisse/']) {
+    assert.ok(!btnInputs.includes(excluded), `GlassButton unexpectedly pulled in ${excluded}`);
+  }
+
+  const spinRes = await build({
+    stdin: { contents: 'import { GlassSpinner } from "./dist/index.mjs"; console.log(GlassSpinner);', resolveDir: ROOT, loader: 'js' },
+    bundle: true, minify: true, format: 'esm', write: false, metafile: true, external: ['react', 'react-dom'],
+  });
+  const spinOut = Object.values(spinRes.metafile.outputs)[0];
+  assert.ok(spinOut.bytes < 5 * 1024, `GlassSpinner bundle too large: ${(spinOut.bytes / 1024).toFixed(1)} KB`);
 });
 
 test('README.md, package.json, and demo/lib/site.ts carry clean standalone branding', () => {

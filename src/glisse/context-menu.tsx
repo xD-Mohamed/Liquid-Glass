@@ -42,7 +42,7 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
  * An area whose own menu opens where it's right-clicked, or pressed and held
  * by a finger: a card of glass as a menu's, grown out of the point.
  */
-export const ContextMenu: ForwardRefExoticComponent<ContextMenuProps & RefAttributes<HTMLDivElement>> = forwardRef<
+export const ContextMenu: ForwardRefExoticComponent<ContextMenuProps & RefAttributes<HTMLDivElement>> = /* @__PURE__ */ forwardRef<
   HTMLDivElement,
   ContextMenuProps
 >(function ContextMenu({ items, "aria-label": label, disabled = false, onOpenChange, className, children, onContextMenu, ...props }, ref) {

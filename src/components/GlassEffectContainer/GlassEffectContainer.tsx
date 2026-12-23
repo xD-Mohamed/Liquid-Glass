@@ -8,7 +8,7 @@ import './GlassEffectContainer.css';
 
 const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 type ID = string | number;
-const Union = createContext<ID | undefined>(undefined);
+const Union = /* @__PURE__ */ createContext<ID | undefined>(undefined);
 
 export interface GlassEffectUnionProps {
   unionID: ID;
@@ -29,7 +29,7 @@ export interface GlassEffectItemProps extends React.HTMLAttributes<HTMLDivElemen
 }
 
 /** Use native controls inside the item. The parent supplies the glass. */
-export const GlassEffectItem = React.forwardRef<HTMLDivElement, GlassEffectItemProps>(
+export const GlassEffectItem = /* @__PURE__ */ React.forwardRef<HTMLDivElement, GlassEffectItemProps>(
   function GlassEffectItem({ glassEffectID, unionID, transition, className, children, dangerouslySetInnerHTML, ...props }, ref) {
     const group = useContext(Union);
     return <div {...props} ref={ref} className={['lg-effect-item', className].filter(Boolean).join(' ')}
@@ -52,7 +52,7 @@ export interface GlassEffectContainerProps extends React.HTMLAttributes<HTMLDivE
 
 /** A local namespace for glass IDs. Each connected set shares a single
  * refracting surface, independently of the controls' layout or DOM order. */
-export const GlassEffectContainer = React.forwardRef<HTMLDivElement, GlassEffectContainerProps>(
+export const GlassEffectContainer = /* @__PURE__ */ React.forwardRef<HTMLDivElement, GlassEffectContainerProps>(
   function GlassEffectContainer({ spacing = 16, transition = 'matchedGeometry', glass, children, className, ...props }, ref) {
     return (
       <div {...props} ref={ref} className={['lg-effect-container', className].filter(Boolean).join(' ')}

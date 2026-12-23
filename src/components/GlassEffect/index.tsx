@@ -34,7 +34,7 @@ export interface GlassEffectProps extends React.HTMLAttributes<HTMLDivElement>, 
 }
 
 /** Place the material behind arbitrary content, including other controls. */
-export const GlassEffect = React.forwardRef<HTMLDivElement, GlassEffectProps>(function GlassEffect({
+export const GlassEffect = /* @__PURE__ */ React.forwardRef<HTMLDivElement, GlassEffectProps>(function GlassEffect({
   shape = 'capsule', radius, variant = 'regular', tint, interactive = true, intensity,
   thickness, blur, backdrop, clip, depth, ior, dispersion, motion, viscosity, frosting,
   tintStrength, opaque, renderer, hoverEffect, style, className, children, ...rest

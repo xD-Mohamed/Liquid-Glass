@@ -10,7 +10,7 @@ export interface GlassBackgroundExtensionProps extends React.ImgHTMLAttributes<H
 }
 
 /** A mirrored, softened continuation of an image beneath adjacent chrome. */
-export const GlassBackgroundExtension = React.forwardRef<HTMLImageElement, GlassBackgroundExtensionProps>(
+export const GlassBackgroundExtension = /* @__PURE__ */ React.forwardRef<HTMLImageElement, GlassBackgroundExtensionProps>(
   function GlassBackgroundExtension({
     src, alt, edge = 'left', distance = '25%', blur = 18, style, wrapperStyle,
     srcSet, sizes, crossOrigin, referrerPolicy, ...rest

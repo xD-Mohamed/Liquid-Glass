@@ -1,6 +1,6 @@
 # Liquid Glass for React
 
-Universal Liquid Glass UI library for React & Next.js (`@xd-mohamed/liquid-glass` v5.0.0) — **one canonical `Glass*` component per UI type**, powered by a shared WebGL2 refraction engine with clean fallbacks for Chrome, Safari, Firefox, and Android.
+Universal Liquid Glass UI library for React & Next.js (`@xd-mohamed/liquid-glass` v5.1.0) — **one canonical `Glass*` component per UI type**, powered by a shared WebGL2 refraction engine with clean fallbacks for Chrome, Safari, Firefox, and Android.
 
 [AI Developer Guide](docs/AI-GUIDE.md) · [llms.txt](llms.txt) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Development](#development)
 
@@ -64,7 +64,8 @@ Six focused tabs mount one category at a time:
 - **Shared WebGL2 engine (`src/kit/engine.ts`)** — one offscreen context renders SDF refraction, dispersion, and rim lighting across mounted `GlassLayer` surfaces, with `webglcontextlost`/`webglcontextrestored` recovery.
 - **Responsive lifecycle** — DPR capped at `<= 2`, `IntersectionObserver` + `document.hidden` + `prefers-reduced-motion` pausing.
 - **Cross-browser rendering** — clean optics across Chrome, Safari, Firefox, and Android without broken SVG filters.
-- **Scoped CSS (`src/styles/all.css`)** — Tailwind v4 utilities compiled without preflight plus `.gl-*` isolation and direct leaf CSS imports for Next.js Turbopack/Webpack.
+- **Preserved-module ESM tree-shaking (`dist/esm/` + `dist/index.mjs`)** — every component and `@ui-sdk` dependency stays in its own side-effect-free ES module so bundlers (esbuild, Vite, Rollup, Webpack, Turbopack) ship only the components you actually import and split lazy pages cleanly.
+- **Scoped CSS (`src/styles/all.css` & `src/styles/kit.css`)** — Tailwind v4 utilities compiled without preflight plus `.gl-*` isolation. Use `@xd-mohamed/liquid-glass/styles.css` for the full suite, or `@xd-mohamed/liquid-glass/styles/kit.css` for the lighter kit + `GlassSheet` + `GlassProgress`/`GlassSpinner` stylesheet.
 - **Theming** — supports both `data-theme="dark" | "light"` and `.dark` / `.light` selectors.
 
 > Automated checks run on headless Chromium, Firefox, and WebKit (including 430px mobile touch emulation). Physical iPhone and Android devices should be checked for hardware GPU, thermal, and touch characteristics.

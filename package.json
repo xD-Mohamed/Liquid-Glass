@@ -1,6 +1,6 @@
 {
   "name": "@xd-mohamed/liquid-glass",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "Real refracting liquid glass UI components for React — WebGL2 optics, iOS/macOS 26 controls, and cross-browser glass primitives.",
   "author": "xD-Mohamed",
   "license": "MIT",
@@ -18,7 +18,8 @@
         "default": "./dist/index.js"
       }
     },
-    "./styles.css": "./dist/index.css"
+    "./styles.css": "./dist/index.css",
+    "./styles/kit.css": "./dist/kit.css"
   },
   "files": [
     "dist",
@@ -74,7 +75,7 @@
   },
   "scripts": {
     "build:kit-css": "tailwindcss -i src/kit/utilities.input.css -o src/kit/kit-utilities.css --minify",
-    "build": "tsup",
+    "build": "tsup && node scripts/build-esm.mjs",
     "dev": "tsup --watch",
     "clean": "rm -rf dist",
     "prepare": "npm run build",

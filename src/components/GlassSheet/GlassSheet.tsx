@@ -40,10 +40,10 @@ export interface GlassSheetProps {
   children?: React.ReactNode;
 }
 
-const OPEN = springFrom(0.42, 0.86);
-const CLOSE = springFrom(0.34, 1);
+const OPEN = /* @__PURE__ */ springFrom(0.42, 0.86);
+const CLOSE = /* @__PURE__ */ springFrom(0.34, 1);
 /** Settling onto a detent after a drag. */
-const SNAP = springFrom(0.4, 0.84);
+const SNAP = /* @__PURE__ */ springFrom(0.4, 0.84);
 const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
@@ -51,11 +51,11 @@ const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
  * dismiss, and rubber-bands when pulled up. With `detents` it rests at half
  * height and expands to full screen.
  */
-export const GlassSheet: React.FC<GlassSheetProps> = ({
+export const GlassSheet: React.FC<GlassSheetProps> = /* @__PURE__ */ Object.assign(function GlassSheet({
   open, onClose, intensity = 5, tint, accentColor, container, detents, children, 'aria-label': ariaLabel,
   selection, onDetentChange, interactiveDismissDisabled, presentationDragIndicator = 'automatic',
   presentationCornerRadius = 38, presentationBackgroundInteraction = 'disabled',
-}) => {
+}: GlassSheetProps) {
   // Render the portal on the opening commit. Retain it through the exit.
   const [retained, setRetained] = useState(open);
   const mounted = open || retained;
@@ -323,6 +323,4 @@ export const GlassSheet: React.FC<GlassSheetProps> = ({
     </div>,
     container ?? document.body,
   );
-};
-
-GlassSheet.displayName = 'GlassSheet';
+}, { displayName: 'GlassSheet' });

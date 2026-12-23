@@ -1,0 +1,192 @@
+/* Status indicators (GlassProgress, GlassSpinner) — shared by glisse/styles.css and styles/kit.css */
+
+:where(:root, [data-theme="light"], .light) {
+  --gl-rail: rgb(0 0 0 / 0.1);
+  --gl-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:where([data-theme="dark"], .dark) {
+  --gl-rail: rgb(255 255 255 / 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"]):not(.light)) {
+    --gl-rail: rgb(255 255 255 / 0.1);
+  }
+}
+
+.gl-progress {
+  width: 100%;
+  max-width: 360px;
+  height: var(--gl-progress-height, 6px);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--gl-rail);
+}
+
+.gl-progress[data-size="sm"] {
+  --gl-progress-height: 4px;
+}
+
+.gl-progress[data-size="md"] {
+  --gl-progress-height: 6px;
+}
+
+.gl-progress[data-size="lg"] {
+  --gl-progress-height: 10px;
+}
+
+.gl-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gl-progress-color, #007aff);
+  transform: translateX(calc((var(--gl-progress, 0) - 1) * 100%));
+  transition: transform 200ms var(--gl-ease);
+}
+
+.gl-progress:dir(rtl) .gl-progress-fill {
+  transform: translateX(calc((1 - var(--gl-progress, 0)) * 100%));
+}
+
+@supports not selector(:dir(rtl)) {
+  .gl-progress:is([dir="rtl"], [dir="rtl"] *) .gl-progress-fill {
+    transform: translateX(calc((1 - var(--gl-progress, 0)) * 100%));
+  }
+}
+
+.gl-progress[data-indeterminate] .gl-progress-fill {
+  width: 40%;
+  transform: none;
+  animation: gl-progress 1.4s ease-in-out infinite;
+}
+
+@keyframes gl-progress {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 250%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-progress[data-indeterminate] .gl-progress-fill {
+    width: 100%;
+    animation: gl-progress-pulse 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes gl-progress-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* A Mac's spinner: eight spokes, each lit in turn and fading until its turn
+   comes round again, a turn of the ring every 0.8 s. */
+.gl-spinner {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--gl-spinner-size, 20px);
+  height: var(--gl-spinner-size, 20px);
+  color: var(--gl-spinner-color, #007aff);
+  vertical-align: middle;
+}
+
+.gl-button-spinner.gl-spinner {
+  color: currentColor;
+}
+
+.gl-spinner[data-size="sm"] {
+  --gl-spinner-size: 16px;
+}
+
+.gl-spinner[data-size="md"] {
+  --gl-spinner-size: 20px;
+}
+
+.gl-spinner[data-size="lg"] {
+  --gl-spinner-size: 32px;
+}
+
+.gl-spinner > span {
+  position: absolute;
+  top: 0;
+  left: 43.75%;
+  width: 12.5%;
+  height: 30%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.05;
+  transform-origin: 50% 166.667%;
+  animation: gl-spinner 0.8s linear infinite;
+}
+
+.gl-spinner > span:nth-child(1) {
+  animation-delay: -0.8s;
+}
+
+.gl-spinner > span:nth-child(2) {
+  transform: rotate(45deg);
+  animation-delay: -0.7s;
+}
+
+.gl-spinner > span:nth-child(3) {
+  transform: rotate(90deg);
+  animation-delay: -0.6s;
+}
+
+.gl-spinner > span:nth-child(4) {
+  transform: rotate(135deg);
+  animation-delay: -0.5s;
+}
+
+.gl-spinner > span:nth-child(5) {
+  transform: rotate(180deg);
+  animation-delay: -0.4s;
+}
+
+.gl-spinner > span:nth-child(6) {
+  transform: rotate(225deg);
+  animation-delay: -0.3s;
+}
+
+.gl-spinner > span:nth-child(7) {
+  transform: rotate(270deg);
+  animation-delay: -0.2s;
+}
+
+.gl-spinner > span:nth-child(8) {
+  transform: rotate(315deg);
+  animation-delay: -0.1s;
+}
+
+@keyframes gl-spinner {
+  0% {
+    opacity: 0.05;
+  }
+  12.5% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0.05;
+  }
+}
+
+@media (forced-colors: active) {
+  .gl-progress {
+    border: 1px solid CanvasText;
+    forced-color-adjust: none;
+    background: Canvas;
+  }
+
+  .gl-progress-fill {
+    background: Highlight;
+  }
+}
